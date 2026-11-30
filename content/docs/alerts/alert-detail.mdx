@@ -43,7 +43,7 @@ Only viewers who can manage the alert can change the level, and the change is sa
 
 ## Cases
 
-**Cases** lists the matters the alert follows — for example legislative matters, parliamentary questions, people, or organizations — that were discovered by the alert or attached to it. The number of tracked cases appears next to the heading. Select a case to see its summary, type, origin, and latest activity date, and **Open source** to go to the source. **No tracked cases yet** means nothing has been discovered or attached so far.
+**Cases** lists the matters the alert follows — for example legislative matters, parliamentary questions, people, or organizations — that were discovered by the alert or attached to it. The number of tracked cases appears next to the heading. Select a case to see its hits. The filter above the list shows the case name. Use the X on the filter to see hits from all cases again. **No tracked cases yet** means nothing has been discovered or attached so far.
 
 When RCL projects are attached to the alert, an **RCL watchlist** appears below the cases with each project's latest stage, latest document, and identifiers. To change the list, search by topic, title, or RCL id and add the matching projects, or remove a project with **×**. Changes are marked **Unsaved** until **Save RCL watchlist** is selected.
 
@@ -54,22 +54,17 @@ Recorded matches appear in two sections:
 * **Activity** — events linked to a tracked case.
 * **Unlinked** — matches that are not linked to a case.
 
-Each row shows the source type, the time of detection, the speaker for Sejm speeches, an identifier (such as a paragraph or a print number) or a confidence label for the speaker (**verified**, **probable**, or **unidentified**), and a headline. When several observations belong to the same event, the row shows how many observations and sources it combines. **Load more** loads further events.
+A source thumbnail appears to the left of each hit. The top right corner shows when the hit was detected and who published it. A blue highlight marks matched words in the headline and quotation. The highlight covers one short phrase. Summaries can emphasize a key fact or present several findings as a list. Below the quotation, a summary explains what this particular source adds. For an opinion it identifies the author’s request, for a decision its effect, and for a notice the step taken. If the source only records that a letter was filed, the summary reports that event. Open the row to read the recorded reason for the match beneath the summary. Select **View in source** to open the publication, document or recording. For parliamentary questions, official answers and gazette entries, this opens the text in Persate with the quotation highlighted. The reader indicates when it cannot locate the quotation. Select the document thumbnail to open it at the marked quotation. If the hit contains other quotations, **Show more passages** reveals them. Selecting one opens the document at that passage when Persate has located it. A statement with a known timestamp opens at that point in the recording.
 
-Select a row to expand it. Depending on the source, the expanded event contains:
+Click anywhere in the row to expand or collapse its details. You can also focus the title and press Enter or Space.
 
-* a link to the source — for example **Open act**, **Open print**, **Open project**, **Open on X**, **Play from** a timestamp in the recording, **Open file** (opens the file in the Repository viewer), or **Open source**;
-* **Why this alert?** — a short explanation of why the material was accepted;
-* **Quote** or **Quotes** — passages from the source quoted as evidence for the match;
-* **Excerpt** or **Matched fragments** — the relevant parts of the text. Fragments are ordered by how well they match, not by their position in the document; a button below them reveals any remaining fragments. When an excerpt is past its retention period, a note asks you to open the source instead;
 * labels showing whether the event is linked to a case (**Case-linked** or **Unlinked signal**) and whether it starts an event or updates an existing one (**Event root** or **Grouped update**);
 * **Continue tracking** with **Track full project** — when a match covers only newly introduced text in a project, this sets up a separate alert for the whole project;
-* **Event observations** — the individual observations grouped into the event;
-* **Email delivery** — whether an email was sent, queued, or failed, or why it was withheld, for example because email notifications were off, no recipient has alert emails enabled, or the organization's privacy setting prevented it.
+* When several hits refer to the same attachment version, the list shows one row. Select **PDF**, **DOC** or **DOCX** to see the selected quotation in that format. Persate groups different formats after their equivalence is confirmed.
 
 ## Match feedback
 
-Each expanded event ends with **Match assessment**, which shows the strength of the match (for example **Direct**) and asks whether it is relevant. Select **Relevant** or **Not relevant**. For **Not relevant**, a reason can be added — **Wrong topic**, **Duplicate**, **Too minor**, **Wrong source**, or **Opposite direction** — together with an optional comment sent with **Send detail**. Persate records the assessment with the event.
+Hover over a hit or tab to it to reveal the green check mark (**Relevant**) above the red X (**Not relevant**) in place of the date and publisher. On touchscreens both icons are visible immediately. Selecting an icon saves your rating. Selecting **Not relevant** opens a comment field beside the X. To explain your rating, write a few words and select **Save**.
 
 ## Setting up
 

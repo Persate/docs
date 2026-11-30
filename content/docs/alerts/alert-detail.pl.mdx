@@ -43,7 +43,7 @@ Poziom mogą zmienić tylko osoby uprawnione do zarządzania alertem, a zmiana z
 
 ## Sprawy
 
-Sekcja **Sprawy** zawiera sprawy śledzone przez alert — na przykład sprawy legislacyjne, interpelacje i zapytania poselskie, osoby lub organizacje — znalezione przez alert albo do niego przypisane. Liczba śledzonych spraw jest widoczna obok nagłówka. Wybranie sprawy pokazuje jej podsumowanie, rodzaj, pochodzenie i datę ostatniej aktywności oraz odnośnik **Otwórz źródło**. Komunikat **Brak monitorowanych spraw** oznacza, że dotąd niczego nie znaleziono ani nie przypisano.
+Sekcja **Sprawy** zawiera sprawy śledzone przez alert — na przykład sprawy legislacyjne, interpelacje i zapytania poselskie, osoby lub organizacje — znalezione przez alert albo do niego przypisane. Liczba śledzonych spraw jest widoczna obok nagłówka. Wybranie sprawy otwiera jej trafienia. Nazwę wybranej sprawy widać w filtrze nad listą. Kliknij krzyżyk w filtrze, aby ponownie zobaczyć trafienia ze wszystkich spraw. Komunikat **Brak monitorowanych spraw** oznacza, że dotąd niczego nie znaleziono ani nie przypisano.
 
 Jeśli do alertu przypisano projekty RCL, pod sprawami pojawia się sekcja **Obserwowane projekty RCL** z ostatnim etapem, ostatnim dokumentem i identyfikatorami każdego projektu. Aby zmienić listę, należy wyszukać projekty według tematu, tytułu lub identyfikatora RCL i dodać pasujące pozycje albo usunąć projekt symbolem **×**. Zmiany są oznaczone jako **Niezapisane** do czasu wybrania przycisku **Zapisz obserwowane projekty RCL**.
 
@@ -54,22 +54,17 @@ Zarejestrowane dopasowania są widoczne w dwóch sekcjach:
 * **Aktywność** — zdarzenia powiązane ze śledzoną sprawą.
 * **Niepowiązane** — dopasowania niepowiązane z żadną sprawą.
 
-Każdy wiersz pokazuje typ źródła, czas wykrycia, osobę mówiącą w przypadku wypowiedzi w Sejmie, identyfikator (np. paragraf lub numer druku) albo stopień pewności co do osoby mówiącej (**potwierdzono**, **prawdopodobne** lub **niezidentyfikowane**) oraz nagłówek. Jeśli na jedno zdarzenie składa się kilka obserwacji, wiersz pokazuje liczbę obserwacji i źródeł. Przycisk **Wczytaj więcej** wczytuje kolejne zdarzenia.
+Po lewej stronie trafienia widać miniaturę źródła. W prawym górnym rogu znajdziesz datę i godzinę wykrycia oraz nazwę wydawcy lub źródła. Niebieskie tło wyróżnia dopasowane słowa w tytule i cytacie. Zaznaczenie obejmuje jedną krótką frazę. W podsumowaniu najważniejszy fakt może być pogrubiony, a kilka ustaleń może tworzyć listę. Pod cytatem znajdziesz podsumowanie konkretnego trafienia. W opinii wskazuje ono postulat autora, w decyzji jej skutek, a w zawiadomieniu etap sprawy. Gdy materiał zawiera jedynie informację o wpłynięciu pisma, opis ogranicza się do tego zdarzenia. Kliknij wiersz, aby pod opisem przeczytać zapisane przez system uzasadnienie dopasowania. Przycisk **Pokaż w źródle** otwiera publikację, dokument lub nagranie. W przypadku interpelacji, odpowiedzi sejmowej i obwieszczenia z Monitora Polskiego otwiera się tekst w Persate z zaznaczonym cytatem. Jeśli w tekście nie uda się go odnaleźć, czytnik wyświetli informację. Kliknij miniaturę dokumentu, aby otworzyć go na zaznaczonym cytacie. Jeśli trafienie ma dodatkowe cytaty, **Pokaż więcej fragmentów** rozwija ich listę. Wybranie cytatu otwiera dokument w tym miejscu, gdy Persate ustaliło jego położenie. Dla wypowiedzi z ustalonym czasem nagranie otwiera się w odpowiednim momencie.
 
-Wybranie wiersza rozwija zdarzenie. W zależności od źródła rozwinięte zdarzenie zawiera:
+Kliknij w dowolnym miejscu wiersza, aby rozwinąć lub zwinąć szczegóły trafienia. Możesz też przejść do tytułu klawiszem Tab i nacisnąć Enter lub spację.
 
-* odnośnik do źródła — na przykład **Otwórz akt prawny**, **Otwórz druk**, **Otwórz projekt**, **Otwórz na X**, **Odtwórz od** wskazanego momentu nagrania, **Otwórz plik** (otwiera plik w podglądzie Repozytorium) lub **Otwórz źródło**;
-* **Dlaczego ten alert?** — krótkie wyjaśnienie, dlaczego materiał został przyjęty;
-* **Cytat** lub **Cytaty** — fragmenty źródła przytoczone jako uzasadnienie dopasowania;
-* **Fragment** lub **Dopasowane fragmenty** — istotne części tekstu. Fragmenty są uporządkowane według stopnia dopasowania, a nie według kolejności w dokumencie; przycisk pod nimi odsłania pozostałe. Jeśli minął okres przechowywania fragmentu, komunikat odsyła do źródła;
 * oznaczenia, czy zdarzenie jest powiązane ze sprawą (**Powiązane ze sprawą** lub **Niepowiązany sygnał**) oraz czy rozpoczyna zdarzenie, czy aktualizuje istniejące (**Zdarzenie źródłowe** lub **Zbiorcza aktualizacja**);
 * **Kontynuuj monitorowanie** z poleceniem **Monitoruj cały projekt** — gdy dopasowanie obejmuje tylko nowo dodany tekst projektu, polecenie przygotowuje osobny alert dla całego projektu;
-* **Obserwacje zdarzenia** — poszczególne obserwacje zgrupowane w zdarzeniu;
-* **Dostarczanie e-mailem** — informacja, czy wiadomość wysłano, czy oczekuje na wysłanie, czy wysyłka się nie powiodła, albo dlaczego jej nie wysłano, na przykład z powodu wyłączonych powiadomień e-mail, braku odbiorcy z włączonymi alertami e-mail lub ustawień prywatności organizacji.
+* Kilka trafień dotyczących tej samej wersji załącznika zajmuje jeden wiersz. Przyciski **PDF**, **DOC** lub **DOCX** pokazują cytat z wybranego pliku. Persate łączy różne formaty po potwierdzeniu, że zawierają tę samą wersję dokumentu.
 
 ## Ocena dopasowania
 
-Każde rozwinięte zdarzenie kończy sekcja **Ocena dopasowania**, która pokazuje siłę dopasowania (np. **Bezpośrednie**) i pyta, czy jest ono trafne. Należy wybrać **Trafne** albo **Nietrafne**. Przy ocenie **Nietrafne** można wskazać przyczynę — **Niewłaściwy temat**, **Duplikat**, **Zbyt mało istotne**, **Niewłaściwe źródło** lub **Przeciwny kierunek** — oraz dodać opcjonalny komentarz wysyłany przyciskiem **Wyślij szczegóły**. Persate zapisuje ocenę razem ze zdarzeniem.
+Najedź na wiersz lub przejdź do niego klawiszem Tab. W miejscu daty i wydawcy pojawi się zielony haczyk **Trafne**, a pod nim czerwony krzyżyk **Nietrafne**. Na ekranie dotykowym obie ikony są widoczne od razu. Ocena zapisuje się po wybraniu ikony. Po wybraniu **Nietrafne** obok krzyżyka pojawi się pole komentarza. Jeśli chcesz wyjaśnić ocenę, wpisz kilka słów i wybierz **Zapisz**.
 
 ## Konfigurowanie
 
