@@ -1,77 +1,196 @@
 ---
 title: Alert detail
-description: The alert page — settings, access, match sensitivity, tracked cases, recorded events, and match feedback.
+description: The alert page — the side panel with settings, access and sensitivity, the New, Hits, Cases and Activity tabs, rating hits, and passing hits to the Advisor.
 ---
 
-Selecting an alert in the Tracker opens its page. A strip at the top shows the alert's illustration when one has been generated; when attribution is available, the information icon on the image shows it. Below it, the content column is divided into **Cases**, **Activity**, and **Unlinked**, with a contents list for jumping between them. The panel on the right holds the alert's actions and settings; on small screens it opens with the **Alert settings** button.
+Selecting an alert in the Tracker opens its page. Four tabs — **New**, **Hits**, **Cases**, and **Activity** — fill the content column, and the side panel beside them holds the alert's actions, description, and settings. Each tab has its own address, so reloading the page or using the browser's back button returns to the same tab.
 
-## Actions
+## Side panel
+
+From top to bottom, the panel shows the actions, the alert's name and description, its sources and rules, access, match sensitivity, details, and, when the alert has one, its RCL watchlist.
+
+### Actions
 
 Owners and authorized administrators see three actions at the top of the panel:
 
 * **Edit alert** — opens the conversation-based editor. See [Create and edit alerts](/alerts/creating-alerts#edit-an-alert).
-* **Pause** / **Resume** — stops or restarts the recording of new events. Existing events stay available.
-* **Delete alert** — asks for confirmation, then permanently deletes the alert's monitoring configuration and saved matches. This cannot be undone.
+* **Pause** / **Resume** — stops or restarts the recording of new hits. Existing hits stay available.
+* **Delete alert** — asks for confirmation, then permanently deletes the alert's monitoring configuration and saved matches and returns to the alert list. This cannot be undone.
 
 Other viewers see **Shared alert · read-only** or **System-managed alert · read-only** instead.
 
-## Definition and details
+### Name and description
 
-Below the actions, the panel shows the alert's name and description and, for alerts with a rule contract, the rules it runs. Each rule is summarised in a sentence, with chips for its conditions and tiles for the sources it checks; when there are several rules, the panel notes that **Each rule runs independently. A material only needs to match one of them.**
+Below the actions are the alert's name and description. The description can contain paragraphs, bulleted lists, and bold text.
+
+### Sources and rules
+
+**Sources** lists the sources the alert's rules read, each with its icon. A group of sources expands to show its members. The icon button next to the heading, **Show what this alert tracks**, opens a dialog with a graph that runs from the sources through what the rules check to what they decided. Buttons above the graph choose **7 days**, **30 days**, or **90 days**, and **Show as a table** switches to the same numbers in a table (**Show as a graph** switches back). **What this alert does not detect** lists the exclusions written into the rules, when there are any.
+
+**Show the full rules** expands the rules under the list, and **Hide the full rules** collapses them again. When there are several rules, the panel notes that **Each rule runs independently. A material only needs to match one of them.**
+
+### Access
+
+**Access** shows who can open the alert: **Only me**, **Owner only** (for a viewer other than the owner), or the selected groups.
+
+To change it, select **Change**, choose **Only me** or **Selected groups**, and pick the groups. **Update** saves the change and **Cancel** keeps the saved audience. Before a shared alert is switched to **Only me**, the panel states how many groups will lose access. Members of the selected groups can open the alert and receive notifications according to their own settings.
+
+Viewers who cannot manage the alert see only the summary, such as **Owner only** or **Shared via** followed by the group names.
+
+### Match sensitivity
+
+**Matching sensitivity** offers three levels: **Precise**, **Balanced**, and **Broad**. Only viewers who can manage the alert can change it; for others the control is disabled. A new level is saved as soon as it is chosen.
+
+When Persate suggests a different level, a note above the control reads **This alert may be too broad. Consider the “…” sensitivity.** Select **Set “…”** to apply the suggestion or **Dismiss** to hide it.
+
+### Details
 
 **Details** lists:
 
-* **Status** — **Enabled**, **Paused**, or **Setting up**;
-* **Definition ready** — when the monitoring definition was last prepared;
+* **Status** — **Enabled**, **Paused**, or **Setting up**. For a paused alert, a line below can say when it was paused and by whom.
 * **Created** — when the alert was created.
+* **Definition ready** — when the monitoring definition was last prepared.
+* **Owner** — **You** or the owner's name.
 
-## Access
+### RCL watchlist
 
-The **Access** section sets who can open the alert: **Only me** or **Selected groups**. After choosing groups, select **Update** to save the change, or **Cancel** to return to the saved audience. Switching a shared alert to **Only me** first shows how many groups will lose access. Members of the selected groups can open the alert and receive notifications according to their own settings.
+When RCL projects are attached to the alert, **RCL watchlist** appears at the bottom of the panel. Each project shows its title, status, **Stage:**, **Document:** with a link to the latest document, and its identifiers. Viewers who can manage the alert can search by topic, title, or RCL id, add the projects found, or remove a project with **×**. Changes are marked **Unsaved** until **Save RCL watchlist** is selected.
 
-Viewers who cannot manage the alert see a summary instead, such as **Owner only** or **Shared via** followed by the group names.
+## Tabs and filters
 
-## Match sensitivity
+The page opens on **New** when there are new hits and on **Hits** otherwise. **New** shows the number of new hits. With nothing new it is greyed out, and hovering over it explains why: **Nothing new since your visit** followed by the time of the last visit, **Nothing new in the last seven days**, or **What is new could not be loaded**.
 
-**Matching sensitivity** controls how widely the alert accepts matches:
+The filter icon at the right of the tab bar opens the current tab's filters. A number on the icon counts the filters in use. **Clear** returns the tab's filters, including the dates, to their defaults, and **Done** closes the panel. The dates are shared by **Hits**, **Cases**, and **Activity** and default to the last 30 days.
 
-* **Precise** — only matches directly about the alert's topic; the least noise.
-* **Balanced** — direct and strong matches; weaker matches are held back near the threshold.
-* **Broad** — also weak matches, clearly marked and without email notifications.
+| Tab | Filters |
+|---|---|
+| **New** | **Cases** — the cases with new hits, each with its count, and **Without a case**; **Kind** |
+| **Hits** | **Dates**; **Case** — one case, or **Without a case**; **Sort by** — **Newest first** (**Oldest first** is shown as **Not available yet**); **Kind**; **Source** |
+| **Cases** | **Dates**; **Kind of case**; **Show also** — **Faded** and **Finished** cases, in addition to the default **Active cases only** |
+| **Activity** | **Dates**; **Source**; **Case**, when a case was applied from a chart |
 
-Only viewers who can manage the alert can change the level, and the change is saved immediately. When Persate's calibration suggests a different level, a note above the control reads **This alert may be too broad. Consider the “…” sensitivity.** Select **Set “…”** to apply the suggestion or **Dismiss** to hide it.
+**Kind** narrows hits to **Files**, **Pages**, **Speeches**, **Posts**, **Questions**, or **Stage changes**. **Source** groups sources into **Government and offices**, **Legislative process**, **Parliament**, **Social media**, and **Other sources**, with the number of hits in each; it appears when the period's counts are available.
 
-## Cases
+**Cases** and **Activity** always cover a period that ends today, from 7 to 365 days long. When the chosen dates differ from that, the tab states which days it shows, and the hit list keeps the chosen dates.
 
-**Cases** lists the matters the alert follows — for example legislative matters, parliamentary questions, people, or organizations — that were discovered by the alert or attached to it. The number of tracked cases appears next to the heading. Select a case to see its hits. The filter above the list shows the case name. Use the X on the filter to see hits from all cases again. **No tracked cases yet** means nothing has been discovered or attached so far.
+## New
 
-When RCL projects are attached to the alert, an **RCL watchlist** appears below the cases with each project's latest stage, latest document, and identifiers. To change the list, search by topic, title, or RCL id and add the matching projects, or remove a project with **×**. Changes are marked **Unsaved** until **Save RCL watchlist** is selected.
+**New** collects the hits detected since your last visit to the page. When there is no visit to compare with, the hits of the last seven days count as new. Opening the page records the visit, so the next visit shows what arrived after it.
 
-## Events
+A row of numbers at the top gives the new hits, the cases they belong to, the new cases, and the nearest announced date.
 
-Recorded matches appear in two sections:
+Below it, a strip shows the last two weeks and the coming week. Dashed lines mark your earlier visits, with the last one labeled **Your visit**, and a solid line marks **now**. Each hit is a dot at the time it was detected, one row per case. New hits are blue, and rings mark dates announced ahead. Hovering over a dot or ring shows its date and case. Drag the strip sideways to see other days, or use the arrow keys.
 
-* **Activity** — events linked to a tracked case.
-* **Unlinked** — matches that are not linked to a case.
+Selecting a blue dot scrolls to that hit in the list below and highlights it briefly. With the keyboard, the arrow keys move between the new hits and **Enter** shows the selected one.
 
-A source thumbnail appears to the left of each hit. The top right corner shows when the hit was detected and who published it. A blue highlight marks matched words in the headline and quotation. The highlight covers one short phrase. Summaries can emphasize a key fact or present several findings as a list. Below the quotation, a summary explains what this particular source adds. For an opinion it identifies the author’s request, for a decision its effect, and for a notice the step taken. If the source only records that a letter was filed, the summary reports that event. Open the row to read the recorded reason for the match beneath the summary. Select **View in source** to open the publication, document or recording. For parliamentary questions, official answers and gazette entries, this opens the text in Persate with the quotation highlighted. The reader indicates when it cannot locate the quotation. Select the document thumbnail to open it at the marked quotation. If the hit contains other quotations, **Show more passages** reveals them. Selecting one opens the document at that passage when Persate has located it. A statement with a known timestamp opens at that point in the recording.
+The new hits are grouped by case, with the hits without a case last. A case's header shows its kind, title, a **New** or **Back** label where one applies, a line with its kind, project stage, and next announced date, and the number of new hits. Selecting the header collapses or expands the case's hits. With several cases, **Collapse all cases** and **Expand all cases** appear above the list. The hits themselves look and work as on **Hits**.
 
-Click anywhere in the row to expand or collapse its details. You can also focus the title and press Enter or Space.
+## Hits
 
-* labels showing whether the event is linked to a case (**Case-linked** or **Unlinked signal**) and whether it starts an event or updates an existing one (**Event root** or **Grouped update**);
+**Hits** lists the alert's hits for the chosen dates, newest first. More hits load as you scroll. When some are new, they come first under **New**, with their number when no filter is applied, and the rest follow under **Earlier**.
+
+A case or a day chosen elsewhere on the page — from a hit, the **Cases** timeline, or a chart on **Activity** — appears as a chip above the list. Use the X on the chip to remove that filter.
+
+### The hit row
+
+* **Thumbnail** — on the left. It shows a picture when one is available, such as a document's first page, a speaker's portrait, an X account's picture, or an institution's logo, and otherwise an icon for the kind of hit. Selecting the thumbnail opens the document or the source.
+* **Date and publisher** — at the top right: when the hit was detected (**today**, **yesterday**, or a date, with the time) and who published it.
+* **Title and quotation** — the title, followed by the quoted passage that matched. A highlight marks the matched phrase in the title and quotation.
+* **Summary** — below the quotation, a short note on what this source adds. It can emphasize a key fact in bold or list several findings.
+* **Labels and actions** — **New** on a hit detected since your last visit, **View in source**, **Show more passages** when the hit cites further passages, format buttons for a shared attachment, and the hit's case. Selecting the case opens **Hits** filtered to that case; a case that appeared since your last visit reads **New case:** followed by its title. A hit that belongs to no case shows **Without a case**. When the publisher is the case itself, a folder icon takes the case's place.
+
+### Open a hit
+
+Click anywhere in the row that is not a link or button to expand or collapse it, or move to the title with Tab and press Enter or Space. One hit is open at a time. The open hit shows the full title and quotation and, below the summary, the recorded reason for the match. Depending on the hit, it can also show:
+
+* the source's publisher and attribution;
+* **Matching parts of the document** — when several parts of a document matched, with a short excerpt of each;
+* **Files not read** — files of the source that could not be read, so the match rests on the readable part. **Partial document** marks such a hit;
 * **Continue tracking** with **Track full project** — when a match covers only newly introduced text in a project, this sets up a separate alert for the whole project;
-* When several hits refer to the same attachment version, the list shows one row. Select **PDF**, **DOC** or **DOCX** to see the selected quotation in that format. Persate groups different formats after their equivalence is confirmed.
+* a note that the excerpt has passed its retention window, with a pointer to the source.
+
+### View the source
+
+**View in source** opens what the hit came from.
+
+For a document Persate can show, it opens a side panel with the whole document and the hit's quotations marked, positioned at the quotation. **Marked in the document** beside it lists every marked place with its page; select one to go there. When there are several places, the viewer's toolbar shows the current position, such as **1 / 3**, with buttons for the previous and next place. A button in the panel's header opens the original source. If the quotation cannot be located exactly, the panel says so and the document opens at page 1.
+
+For other hits, **View in source** opens the source page. For parliamentary questions and replies, official gazette entries, and other texts that Persate reads itself, the text opens in Persate with the quotation highlighted; if it cannot be found there, the reader shows **The quoted passage could not be found in this source.** A speech opens in the recording at the statement.
+
+**Show more passages** lists the hit's other quotations, and **Hide passages** collapses them. Selecting a quotation opens the document or text at that passage when Persate can locate it.
+
+When several hits refer to the same attachment version, the list shows one row. Select **PDF**, **DOC**, or **DOCX** to see the quotation in that format.
+
+### Speeches
+
+An open speech hit shows the recording beside the transcript, or above it in a narrow column. The player opens at the start of the statement, paused; press play to listen. **Open in the recording** opens the full recording at that point.
+
+The transcript names the speaker and gives the date and the time in the recording, marked as approximate when the statement's timing may differ by a few seconds. The cited passages are highlighted in the statement. **Show the whole statement** reveals the parts left out, and **Show what was said before and after** adds the neighboring statements under **Just before** and **Just after**.
+
+When the moment of the statement is not known, the hit says so and offers **Open the recording** instead of a player. When the video cannot be played, a short note replaces the player and the transcript remains.
+
+### Source cards
+
+Some open hits show a card with the key facts of the source:
+
+* **X post** — the author's name and handle, the publication date, and **Open on X**.
+* **Contract notice** or **Contract award notice** — public procurement notices: the register, the title, **Notice number**, **Buyer**, and **Submission deadline** or **Contract value**, with **Open notice**.
+* **Interpellation**, **Written question**, or **Parliamentary question** — the number, the stage (**Reply** or **Question and reply**) when the hit is a reply, **Recipient**, **Author** or **Reply author**, with **Open in Legislation** and **Open source**.
 
 ## Match feedback
 
-Hover over a hit or tab to it to reveal the green check mark (**Relevant**) above the red X (**Not relevant**) in place of the date and publisher. On touchscreens both icons are visible immediately. Selecting an icon saves your rating. Selecting **Not relevant** opens a comment field beside the X. To explain your rating, write a few words and select **Save**.
+Hover over a hit, or move into it with Tab, to reveal the green check mark (**Relevant**) above the red X (**Not relevant**) in place of the date and publisher. On touchscreens both buttons are always visible. Selecting a button saves the rating.
 
-## Setting up
+Selecting **Not relevant** also opens **Why is this not relevant?** with an optional comment field. Write a few words and select **Save** to add the comment, or close the box to keep the rating without one.
 
-Right after saving, an alert can show **This alert is being set up** with the note that tracking starts automatically when setup is complete. No action is needed.
+## Cases
 
-## Empty and error states
+**Cases** draws the alert's cases on one timeline that opens on today. The column on the left names each case with an icon for its kind, its title, and labels: **New** or **Back**, **Faded** or **Finished**, and **Pinned**. A second line gives the kind of case and its project stage. To the right, each case has a bar from its first to its last hit in the period, a dot for each hit (blue when new since your last visit), a diamond for a change of stage, and a ring for an announced date. Weekends are shaded. **Legend** at the top of the column explains the marks, and hovering over a mark shows its details. More cases load as you scroll down.
 
-* **No trigger events yet** — the alert has not recorded any match yet. Matches appear here as they are found.
-* **No activity matches this filter.** — the alert has events, but none in this section. Check the other section.
+Select a case's name, or any of its marks, to open **Hits** filtered to that case. With the keyboard, the Up and Down arrows move between cases, Left and Right move along a case's marks, and Enter opens the case's hits.
+
+Faded and finished cases join the timeline through **Show also** in the filters. When no case has a history in the period, a note says how many cases with a single hit are in the list of hits.
+
+## Activity
+
+**Activity** gathers the alert's numbers for the chosen dates in cards:
+
+* **What this alert tracks** — the graph from sources through rules to their decisions, with four figures beneath it: **Hits in the period**, **New since your visit**, **Cases with hits**, and **Content checked**.
+* **Checked since** a date (or **Checked in** a number of days) — how many pieces of content the alert read and how its rules answered: **Matched**, **Did not match**, **Left out**, and, when they occur, **Waiting** and **Could not be checked**. **Proof of analysis** opens a side panel with these counts, the reasons some content was not checked, and the content list. Each item there expands to show how each rule answered, with **Open source**.
+* **Hits by source** — the period's hits by the source they came from.
+* **Most active cases** — the cases with the most hits in the period. The blue part of each bar and the *+n* figure show the hits that are new since your last visit.
+* **When hits arrive** — hits by weekday and time of detection, darker for more. Its information button also gives the busiest time and, when measured, the time from publication to detection.
+* **Hits day by day** — one line per day. A menu above the chart shows a single source group, and a dashed line shows the same days one period earlier when that history is available.
+
+Each card has an information button (**About this card**) that explains its numbers. **What this alert tracks**, **When hits arrive**, and **Hits day by day** also have a table view (**Show as a table**). A badge such as **90 days** marks a card that covers a shorter period than the chosen dates, and **All cases** or **All sources** marks a card that cannot follow the current filter.
+
+Pointing at a source, case, day, hour, rule, or flow line shows its share in the other cards; cards without that breakdown dim. Click it, or press Enter, to pin it. A bar at the bottom of the tab then shows **Pinned:** with the name and offers:
+
+* **Filter the page by this** — for a source or a case: applies it as a filter of **Activity**, shown as a chip above the cards;
+* **Show the hits** — for a source, a case, or a day: opens **Hits** filtered to it.
+
+Select the X on the bar, select the pinned item again, or press Escape to release it.
+
+## Work with the Advisor
+
+When the alert page is open in an Advisor tab, items on it can be added to the conversation beside it. Drag a hit (its thumbnail, title, or quotation), a case's header on **New**, a case's name on **Cases**, or a card's title on **Activity** onto the conversation. Hits, case headers on **New**, and **Activity** cards also have an **Analyse in Advisor** button, which adds the item without dragging. See [Dragging materials into a conversation](/advisor/conversations#dragging-materials-into-a-conversation).
+
+## On a phone
+
+On a phone, in a narrow window, and in an Advisor tab, the alert's name, description, and actions appear at the top of the content, below the tab bar, and the rest of the side panel opens with the **Alert settings** button. The rating buttons sit in their own row below each hit's text. On a phone, pull the page down to refresh it.
+
+## Empty, loading, and error states
+
+While the page loads, outlines of the tabs and lists take the place of the content.
+
+* **This alert is being set up** — appears on **Hits** right after saving, with the note that tracking starts automatically when setup is complete. Alerts for a single object say, for example, **This project is being set up**. No action is needed.
+* **No trigger events yet** — the alert has not recorded any hit yet. Hits appear here as they are found.
+* **No hits** — the alert has hits, but none match the filters. **No new hits for the selected filters** is the same on **New**, and **No cases** on **Cases**.
+* **This alert has no cases with a history in this period.** — no case has a lane on the timeline for the chosen dates.
+* **No hits in this period.** — an **Activity** card has nothing to show for the chosen dates. **Not available yet.** means the card's numbers are not available.
+* **This alert has no rules yet, so there is no flow to draw.** — the alert has no rules for the graph.
+* **The hits could not be loaded.**, **The new hits could not be loaded.**, **The cases could not be loaded.**, **The activity could not be loaded.** — the tab's content could not be loaded; refresh the page to try again. **More hits could not be loaded.** and **More cases could not be loaded.** appear at the end of a list that stopped loading.
+* **This period could not be loaded, so the list is not limited to it.** — on **Hits**, the list is then not limited to the period. On **Cases** and **Activity**, the tab shows the period loaded earlier instead and says how many days it covers.
+* **The numbers could not be loaded. The graph shows what the rules read.** — the graph shows the rules without counts.
+* **Couldn't open the document** — the document side panel could not load the file. Select **Try again** or open it at its source. Other notes in the panel say that the document is still being prepared, that too many documents are opening, that it is larger than the viewer opens, or that it cannot be shown here.
 * **Alert not found** — the alert could not be loaded: it may have been deleted or the link may be outdated. Return to the Tracker list.
