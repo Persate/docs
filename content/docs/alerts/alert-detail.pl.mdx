@@ -3,7 +3,7 @@ title: Wgląd w alert
 description: Strona alertu — panel boczny z ustawieniami, dostępem i czułością, zakładki Nowe, Trafienia, Sprawy i Aktywność, ocena trafień i przekazywanie ich do Advisora.
 ---
 
-Wybranie alertu w module Monitorowanie otwiera jego stronę. Kolumnę treści wypełniają cztery zakładki — **Nowe**, **Trafienia**, **Sprawy** i **Aktywność** — a panel boczny obok nich zawiera polecenia, opis i ustawienia alertu. Każda zakładka ma własny adres, więc odświeżenie strony lub przycisk Wstecz w przeglądarce wraca do tej samej zakładki.
+Wybranie alertu w module Monitorowanie otwiera jego stronę. Kolumnę treści wypełniają cztery zakładki — **Nowe**, **Trafienia**, **Sprawy** i **Aktywność** — a panel boczny obok nich zawiera polecenia, opis i ustawienia alertu. Każda zakładka ma własny adres, więc odświeżenie strony lub przycisk Wstecz w przeglądarce wraca do tej samej zakładki. Filtry i daty nie są częścią adresu, więc po odświeżeniu wracają do ustawień domyślnych.
 
 ## Panel boczny
 
@@ -60,7 +60,7 @@ Jeśli do alertu przypisano projekty RCL, na dole panelu pojawia się sekcja **O
 
 Strona otwiera się na zakładce **Nowe**, jeśli są nowe trafienia, a w przeciwnym razie na zakładce **Trafienia**. Zakładka **Nowe** pokazuje liczbę nowych trafień. Gdy nie ma nic nowego, jest wyszarzona, a po najechaniu na nią widać wyjaśnienie: **Nic nowego od Twojej wizyty** z czasem ostatniej wizyty, **Nic nowego w ostatnich siedmiu dniach** albo **Nie udało się wczytać nowych trafień**.
 
-Ikona filtra po prawej stronie paska zakładek otwiera filtry bieżącej zakładki. Liczba na ikonie podaje, ile filtrów jest aktywnych. **Wyczyść** przywraca domyślne filtry zakładki, łącznie z datami, a **Gotowe** zamyka panel. Daty są wspólne dla zakładek **Trafienia**, **Sprawy** i **Aktywność**; domyślnie obejmują ostatnie 30 dni.
+Ikona filtra po prawej stronie paska zakładek otwiera filtry bieżącej zakładki. Liczba na ikonie podaje, ile filtrów jest aktywnych. **Wyczyść** przywraca domyślne filtry zakładki, łącznie z datami, a **Gotowe** zamyka panel. Dzień wybrany w zakładce **Trafienia** i sprawa wybrana w zakładce **Aktywność** zostają, dopóki nie zostaną usunięte krzyżykiem. Daty są wspólne dla zakładek **Trafienia**, **Sprawy** i **Aktywność**; domyślnie obejmują ostatnie 30 dni.
 
 | Zakładka | Filtry |
 |---|---|
@@ -81,9 +81,9 @@ Wiersz liczb u góry podaje nowe trafienia, sprawy, do których należą, nowe s
 
 Poniżej pasek pokazuje ostatnie dwa tygodnie i najbliższy tydzień. Linie przerywane oznaczają wcześniejsze wizyty, ostatnia z nich jest podpisana **Twoja wizyta**, a linia ciągła oznacza chwilę obecną (**teraz**). Każde trafienie to kropka w chwili wykrycia, w osobnym wierszu dla każdej sprawy. Nowe trafienia są niebieskie, a pierścienie oznaczają zapowiedziane terminy. Po najechaniu na kropkę lub pierścień widać datę i sprawę. Pasek można przeciągnąć w bok, żeby zobaczyć inne dni, albo przesuwać klawiszami strzałek.
 
-Wybranie niebieskiej kropki przewija listę poniżej do tego trafienia i na chwilę je wyróżnia. Z klawiatury strzałki przechodzą między nowymi trafieniami, a Enter pokazuje wybrane.
+Wybranie niebieskiej kropki przewija listę poniżej do tego trafienia i na chwilę je wyróżnia. Z klawiatury strzałki przechodzą między nowymi trafieniami, a **Enter** pokazuje wybrane.
 
-Nowe trafienia są pogrupowane według spraw; trafienia bez sprawy są na końcu. Nagłówek sprawy pokazuje jej rodzaj i tytuł, oznaczenie **Nowa** albo **Wróciła**, jeśli dotyczy, wiersz z rodzajem sprawy, etapem projektu i najbliższym zapowiedzianym terminem oraz liczbę nowych trafień. Wybranie nagłówka zwija lub rozwija trafienia sprawy. Przy kilku sprawach nad listą pojawiają się przyciski **Zwiń wszystkie sprawy** i **Rozwiń wszystkie sprawy**. Same trafienia wyglądają i działają tak samo jak w zakładce **Trafienia**.
+Nowe trafienia są pogrupowane według spraw; trafienia bez sprawy są na końcu. Nagłówek sprawy pokazuje jej rodzaj i tytuł, oznaczenie **Nowa** albo **Wróciła**, jeśli dotyczy, wiersz z rodzajem sprawy, etapem projektu i najbliższym zapowiedzianym terminem oraz liczbę nowych trafień. Wybranie nagłówka zwija lub rozwija trafienia sprawy. Przy kilku sprawach nad listą pojawiają się przyciski **Zwiń wszystkie sprawy** i **Rozwiń wszystkie sprawy**. Same trafienia działają tak jak w zakładce **Trafienia**, z tą różnicą, że w obrębie sprawy nie mają oznaczenia sprawy ani **Nowe**, a w każdej sprawie rozwinięte może być jedno trafienie naraz.
 
 ## Trafienia
 
@@ -106,7 +106,7 @@ Kliknięcie w dowolnym miejscu wiersza poza odnośnikami i przyciskami rozwija l
 * wydawcę i autorstwo źródła;
 * **Pasujące części dokumentu** — gdy dopasowało się kilka części dokumentu, z krótkim fragmentem każdej;
 * **Nieodczytane pliki** — pliki źródła, których nie udało się odczytać, więc dopasowanie opiera się na czytelnej części. Takie trafienie ma oznaczenie **Dokument niepełny**;
-* **Kontynuuj monitorowanie** z poleceniem **Monitoruj cały projekt** — gdy dopasowanie obejmuje tylko nowo dodany tekst projektu, polecenie przygotowuje osobny alert dla całego projektu;
+* **Kontynuuj monitorowanie** z poleceniem **Monitoruj cały projekt** — gdy dopasowanie obejmuje tylko nowo dodany tekst projektu, polecenie otwiera kreator alertu z prośbą o monitorowanie całego projektu jako osobnego alertu;
 * informację, że minął okres przechowywania fragmentu, z odesłaniem do źródła.
 
 ### Podgląd źródła
@@ -143,6 +143,8 @@ Po najechaniu na trafienie lub przejściu do niego klawiszem Tab w miejscu daty 
 
 Wybranie **Nietrafne** otwiera dodatkowo okienko **Dlaczego to nie jest trafne?** z opcjonalnym polem komentarza. Aby dodać komentarz, należy wpisać kilka słów i wybrać **Zapisz**; zamknięcie okienka zachowuje ocenę bez komentarza.
 
+Trafienie ocenione jako **Nietrafne**, razem z trafieniami o tej samej treści, po odświeżeniu strony znika z list osoby, która je oceniła. Inne osoby nadal je widzą.
+
 ## Sprawy
 
 Zakładka **Sprawy** przedstawia sprawy alertu na jednej osi czasu, otwartej na dniu dzisiejszym. Kolumna po lewej nazywa każdą sprawę ikoną rodzaju, tytułem i oznaczeniami: **Nowa** albo **Wróciła**, **Wyciszona** albo **Zakończona** oraz **Przypięta**. Drugi wiersz podaje rodzaj sprawy i etap projektu. Po prawej każda sprawa ma pasek od pierwszego do ostatniego trafienia w okresie, kropkę dla każdego trafienia (niebieską, jeśli jest nowe od ostatniej wizyty), romb dla zmiany etapu i pierścień dla zapowiedzianego terminu. Weekendy są zacienione. Przycisk **Legenda** u góry kolumny objaśnia oznaczenia, a po najechaniu na znacznik widać jego szczegóły. Kolejne sprawy wczytują się podczas przewijania w dół.
@@ -177,7 +179,7 @@ Gdy strona alertu jest otwarta w karcie Advisora, jej elementy można dołączy�
 
 ## Na telefonie
 
-Na telefonie, w wąskim oknie i w karcie Advisora nazwa, opis i polecenia alertu znajdują się na początku treści, pod paskiem zakładek, a pozostałą część panelu bocznego otwiera przycisk **Ustawienia alertu**. Przyciski oceny są w osobnym wierszu pod tekstem każdego trafienia. Na telefonie stronę odświeża się, przeciągając ją w dół.
+Na telefonie, w wąskim oknie i w karcie Advisora nazwa, opis i polecenia alertu znajdują się na początku treści, pod paskiem zakładek, a pozostałą część panelu bocznego otwiera przycisk **Ustawienia alertu**. Na telefonie i w wąskim oknie przyciski oceny są w osobnym wierszu pod tekstem każdego trafienia. Na telefonie stronę odświeża się, przeciągając ją w dół.
 
 ## Stany ładowania, pustego widoku i błędu
 

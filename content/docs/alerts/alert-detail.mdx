@@ -3,7 +3,7 @@ title: Alert detail
 description: The alert page — the side panel with settings, access and sensitivity, the New, Hits, Cases and Activity tabs, rating hits, and passing hits to the Advisor.
 ---
 
-Selecting an alert in the Tracker opens its page. Four tabs — **New**, **Hits**, **Cases**, and **Activity** — fill the content column, and the side panel beside them holds the alert's actions, description, and settings. Each tab has its own address, so reloading the page or using the browser's back button returns to the same tab.
+Selecting an alert in the Tracker opens its page. Four tabs — **New**, **Hits**, **Cases**, and **Activity** — fill the content column, and the side panel beside them holds the alert's actions, description, and settings. Each tab has its own address, so reloading the page or using the browser's back button returns to the same tab. Filters and dates are not part of the address, so a reload returns them to their defaults.
 
 ## Side panel
 
@@ -60,7 +60,7 @@ When RCL projects are attached to the alert, **RCL watchlist** appears at the bo
 
 The page opens on **New** when there are new hits and on **Hits** otherwise. **New** shows the number of new hits. With nothing new it is greyed out, and hovering over it explains why: **Nothing new since your visit** followed by the time of the last visit, **Nothing new in the last seven days**, or **What is new could not be loaded**.
 
-The filter icon at the right of the tab bar opens the current tab's filters. A number on the icon counts the filters in use. **Clear** returns the tab's filters, including the dates, to their defaults, and **Done** closes the panel. The dates are shared by **Hits**, **Cases**, and **Activity** and default to the last 30 days.
+The filter icon at the right of the tab bar opens the current tab's filters. A number on the icon counts the filters in use. **Clear** returns the tab's filters, including the dates, to their defaults, and **Done** closes the panel. A day selected on **Hits** and a case chosen on **Activity** stay until you remove them with their X. The dates are shared by **Hits**, **Cases**, and **Activity** and default to the last 30 days.
 
 | Tab | Filters |
 |---|---|
@@ -83,7 +83,7 @@ Below it, a strip shows the last two weeks and the coming week. Dashed lines mar
 
 Selecting a blue dot scrolls to that hit in the list below and highlights it briefly. With the keyboard, the arrow keys move between the new hits and **Enter** shows the selected one.
 
-The new hits are grouped by case, with the hits without a case last. A case's header shows its kind, title, a **New** or **Back** label where one applies, a line with its kind, project stage, and next announced date, and the number of new hits. Selecting the header collapses or expands the case's hits. With several cases, **Collapse all cases** and **Expand all cases** appear above the list. The hits themselves look and work as on **Hits**.
+The new hits are grouped by case, with the hits without a case last. A case's header shows its kind, title, a **New** or **Back** label where one applies, a line with its kind, project stage, and next announced date, and the number of new hits. Selecting the header collapses or expands the case's hits. With several cases, **Collapse all cases** and **Expand all cases** appear above the list. The hits themselves work as on **Hits**, except that inside a case they show no case and no **New** label, and each case keeps one of its hits open at a time.
 
 ## Hits
 
@@ -106,7 +106,7 @@ Click anywhere in the row that is not a link or button to expand or collapse it,
 * the source's publisher and attribution;
 * **Matching parts of the document** — when several parts of a document matched, with a short excerpt of each;
 * **Files not read** — files of the source that could not be read, so the match rests on the readable part. **Partial document** marks such a hit;
-* **Continue tracking** with **Track full project** — when a match covers only newly introduced text in a project, this sets up a separate alert for the whole project;
+* **Continue tracking** with **Track full project** — when a match covers only newly introduced text in a project, this opens the alert creator with a request to track the whole project as a separate alert;
 * a note that the excerpt has passed its retention window, with a pointer to the source.
 
 ### View the source
@@ -143,6 +143,8 @@ Hover over a hit, or move into it with Tab, to reveal the green check mark (**Re
 
 Selecting **Not relevant** also opens **Why is this not relevant?** with an optional comment field. Write a few words and select **Save** to add the comment, or close the box to keep the rating without one.
 
+A hit you rate **Not relevant**, together with hits of the same content, no longer appears in your own lists once the page reloads. Other people still see it.
+
 ## Cases
 
 **Cases** draws the alert's cases on one timeline that opens on today. The column on the left names each case with an icon for its kind, its title, and labels: **New** or **Back**, **Faded** or **Finished**, and **Pinned**. A second line gives the kind of case and its project stage. To the right, each case has a bar from its first to its last hit in the period, a dot for each hit (blue when new since your last visit), a diamond for a change of stage, and a ring for an announced date. Weekends are shaded. **Legend** at the top of the column explains the marks, and hovering over a mark shows its details. More cases load as you scroll down.
@@ -177,7 +179,7 @@ When the alert page is open in an Advisor tab, items on it can be added to the c
 
 ## On a phone
 
-On a phone, in a narrow window, and in an Advisor tab, the alert's name, description, and actions appear at the top of the content, below the tab bar, and the rest of the side panel opens with the **Alert settings** button. The rating buttons sit in their own row below each hit's text. On a phone, pull the page down to refresh it.
+On a phone, in a narrow window, and in an Advisor tab, the alert's name, description, and actions appear at the top of the content, below the tab bar, and the rest of the side panel opens with the **Alert settings** button. On a phone and in a narrow window, the rating buttons sit in their own row below each hit's text. On a phone, pull the page down to refresh it.
 
 ## Empty, loading, and error states
 
