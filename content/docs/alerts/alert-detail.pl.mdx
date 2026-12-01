@@ -1,77 +1,198 @@
 ---
 title: Wgląd w alert
-description: Strona alertu — ustawienia, dostęp, czułość dopasowania, monitorowane sprawy, zarejestrowane zdarzenia i ocena dopasowań.
+description: Strona alertu — panel boczny z ustawieniami, dostępem i czułością, zakładki Nowe, Trafienia, Sprawy i Aktywność, ocena trafień i przekazywanie ich do Advisora.
 ---
 
-Wybranie alertu w module Monitorowanie otwiera jego stronę. Pasek u góry pokazuje ilustrację alertu, jeśli została wygenerowana; gdy dostępna jest informacja o autorstwie obrazu, wyświetla ją ikona informacji na ilustracji. Poniżej kolumna treści dzieli się na sekcje **Sprawy**, **Aktywność** i **Niepowiązane**, między którymi można przechodzić za pomocą spisu treści. Panel po prawej stronie zawiera polecenia i ustawienia alertu; na małych ekranach otwiera go przycisk **Ustawienia alertu**.
+Wybranie alertu w module Monitorowanie otwiera jego stronę. Kolumnę treści wypełniają cztery zakładki — **Nowe**, **Trafienia**, **Sprawy** i **Aktywność** — a panel boczny obok nich zawiera polecenia, opis i ustawienia alertu. Każda zakładka ma własny adres, więc odświeżenie strony lub przycisk Wstecz w przeglądarce wraca do tej samej zakładki. Filtry i daty nie są częścią adresu, więc po odświeżeniu wracają do ustawień domyślnych.
 
-## Polecenia
+## Panel boczny
+
+Panel pokazuje kolejno: polecenia, nazwę i opis alertu, jego źródła i reguły, dostęp, czułość dopasowania, szczegóły oraz — jeśli alert je ma — obserwowane projekty RCL.
+
+### Polecenia
 
 Właściciel i uprawnieni administratorzy widzą u góry panelu trzy polecenia:
 
 * **Edytuj alert** — otwiera edycję w formie rozmowy. Szczegóły opisano w sekcji [Edycja alertu](/pl/alerts/creating-alerts#edycja-alertu).
-* **Wstrzymaj** / **Wznów** — zatrzymuje lub wznawia rejestrowanie nowych zdarzeń. Dotychczasowe zdarzenia pozostają dostępne.
-* **Usuń alert** — po potwierdzeniu trwale usuwa konfigurację monitorowania i zapisane dopasowania alertu. Operacji nie można cofnąć.
+* **Wstrzymaj** / **Wznów** — zatrzymuje lub wznawia rejestrowanie nowych trafień. Dotychczasowe trafienia pozostają dostępne.
+* **Usuń alert** — po potwierdzeniu trwale usuwa konfigurację monitorowania i zapisane dopasowania alertu, a następnie wraca do listy alertów. Operacji nie można cofnąć.
 
 Pozostałe osoby widzą w tym miejscu oznaczenie **Udostępniony alert · tylko do odczytu** albo **Alert zarządzany przez system · tylko do odczytu**.
 
-## Definicja i szczegóły
+### Nazwa i opis
 
-Pod poleceniami panel pokazuje nazwę i opis alertu, a w przypadku alertów z kontraktem reguł — wykonywane reguły. Każda reguła jest streszczona jednym zdaniem, z oznaczeniami warunków i kafelkami sprawdzanych źródeł; przy kilku regułach panel przypomina: **Każda reguła działa niezależnie. Wystarczy, że materiał spełni jedną z nich.**
+Pod poleceniami widać nazwę i opis alertu. Opis może zawierać akapity, listy punktowane i pogrubienia.
 
-Sekcja **Szczegóły** zawiera:
+### Źródła i reguły
 
-* **Status** — **Włączone**, **Wstrzymane** albo **Konfigurowanie**;
-* **Definicja gotowa** — czas ostatniego przygotowania definicji monitorowania;
-* **Utworzono** — czas utworzenia alertu.
+Sekcja **Źródła** wymienia źródła czytane przez reguły alertu, każde z ikoną. Grupa źródeł rozwija się do listy swoich elementów. Przycisk ikony obok nagłówka, **Pokaż, co śledzi ten alert**, otwiera okno z wykresem prowadzącym od źródeł przez to, co sprawdzają reguły, do ich rozstrzygnięć. Przyciski nad wykresem ustawiają okres **7 dni**, **30 dni** albo **90 dni**, a **Pokaż jako tabelę** przedstawia te same liczby w tabeli (**Pokaż jako wykres** przywraca wykres). Lista **Czego ten alert nie wykrywa** zawiera wykluczenia zapisane w regułach, jeśli takie istnieją.
 
-## Dostęp
+**Pokaż pełne reguły** rozwija reguły pod listą źródeł, a **Ukryj pełne reguły** ponownie je zwija. Przy kilku regułach panel przypomina: **Każda reguła działa niezależnie. Wystarczy, że materiał spełni jedną z nich.**
 
-Sekcja **Dostęp** określa, kto może otworzyć alert: **Tylko ja** albo **Wybrane grupy**. Po wybraniu grup zmianę zapisuje przycisk **Zaktualizuj dostęp**, a **Anuluj** przywraca zapisanych odbiorców. Przełączenie udostępnionego alertu na **Tylko ja** najpierw pokazuje, ile grup utraci dostęp. Członkowie wybranych grup mogą otworzyć alert i otrzymywać powiadomienia zgodnie z własnymi ustawieniami.
+### Dostęp
+
+Sekcja **Dostęp** pokazuje, kto może otworzyć alert: **Tylko ja**, **Tylko właściciel** (dla osoby innej niż właściciel) albo wybrane grupy.
+
+Aby zmienić dostęp, należy wybrać **Zmień**, ustawić **Tylko ja** albo **Wybrane grupy** i wskazać grupy. **Zaktualizuj dostęp** zapisuje zmianę, a **Anuluj** zachowuje zapisanych odbiorców. Przed przełączeniem udostępnionego alertu na **Tylko ja** panel informuje, ile grup utraci dostęp. Członkowie wybranych grup mogą otworzyć alert i otrzymywać powiadomienia zgodnie z własnymi ustawieniami.
 
 Osoby bez uprawnień do zarządzania alertem widzą tylko podsumowanie, na przykład **Tylko właściciel** albo **Udostępniono przez** wraz z nazwami grup.
 
-## Czułość dopasowania
+### Czułość dopasowania
 
-**Czułość dopasowania** określa, jak szeroko alert przyjmuje dopasowania:
+**Czułość dopasowania** oferuje trzy poziomy: **Precyzyjna**, **Zrównoważona** i **Szeroka**. Zmienić ją mogą tylko osoby uprawnione do zarządzania alertem; dla pozostałych pole jest nieaktywne. Wybrany poziom zapisuje się od razu.
 
-* **Precyzyjna** — tylko dopasowania bezpośrednio dotyczące tematu alertu; najmniej szumu.
-* **Zrównoważona** — dopasowania bezpośrednie i silne; słabsze pozostają blisko progu.
-* **Szeroka** — także dopasowania słabe, wyraźnie oznaczone i bez powiadomień e-mail.
+Jeśli Persate sugeruje inny poziom, nad ustawieniem pojawia się informacja **Ten alert może mieć zbyt szeroki zakres. Rozważ czułość „…”.** Przycisk **Ustaw „…”** stosuje sugestię, a **Odrzuć** ją ukrywa.
 
-Poziom mogą zmienić tylko osoby uprawnione do zarządzania alertem, a zmiana zapisuje się od razu. Jeśli kalibracja Persate sugeruje inny poziom, nad ustawieniem pojawia się informacja **Ten alert może mieć zbyt szeroki zakres. Rozważ czułość „…”.** Przycisk **Ustaw „…”** stosuje sugestię, a **Odrzuć** ją ukrywa.
+### Szczegóły
 
-## Sprawy
+Sekcja **Szczegóły** zawiera:
 
-Sekcja **Sprawy** zawiera sprawy śledzone przez alert — na przykład sprawy legislacyjne, interpelacje i zapytania poselskie, osoby lub organizacje — znalezione przez alert albo do niego przypisane. Liczba śledzonych spraw jest widoczna obok nagłówka. Wybranie sprawy otwiera jej trafienia. Nazwę wybranej sprawy widać w filtrze nad listą. Kliknij krzyżyk w filtrze, aby ponownie zobaczyć trafienia ze wszystkich spraw. Komunikat **Brak monitorowanych spraw** oznacza, że dotąd niczego nie znaleziono ani nie przypisano.
+* **Status** — **Włączone**, **Wstrzymane** albo **Konfigurowanie**. Przy wstrzymanym alercie wiersz poniżej może podawać, kiedy i przez kogo go wstrzymano.
+* **Utworzono** — czas utworzenia alertu.
+* **Definicja gotowa** — czas ostatniego przygotowania definicji monitorowania.
+* **Właściciel** — **Ty** albo imię i nazwisko właściciela.
 
-Jeśli do alertu przypisano projekty RCL, pod sprawami pojawia się sekcja **Obserwowane projekty RCL** z ostatnim etapem, ostatnim dokumentem i identyfikatorami każdego projektu. Aby zmienić listę, należy wyszukać projekty według tematu, tytułu lub identyfikatora RCL i dodać pasujące pozycje albo usunąć projekt symbolem **×**. Zmiany są oznaczone jako **Niezapisane** do czasu wybrania przycisku **Zapisz obserwowane projekty RCL**.
+### Obserwowane projekty RCL
 
-## Zdarzenia
+Jeśli do alertu przypisano projekty RCL, na dole panelu pojawia się sekcja **Obserwowane projekty RCL**. Każdy projekt ma tytuł, status, wiersze **Etap:** i **Dokument:** z odnośnikiem do ostatniego dokumentu oraz identyfikatory. Osoby uprawnione do zarządzania alertem mogą wyszukać projekty według tematu, tytułu lub identyfikatora RCL i dodać znalezione pozycje albo usunąć projekt symbolem **×**. Zmiany są oznaczone jako **Niezapisane** do czasu wybrania przycisku **Zapisz obserwowane projekty RCL**.
 
-Zarejestrowane dopasowania są widoczne w dwóch sekcjach:
+## Zakładki i filtry
 
-* **Aktywność** — zdarzenia powiązane ze śledzoną sprawą.
-* **Niepowiązane** — dopasowania niepowiązane z żadną sprawą.
+Strona otwiera się na zakładce **Nowe**, jeśli są nowe trafienia, a w przeciwnym razie na zakładce **Trafienia**. Zakładka **Nowe** pokazuje liczbę nowych trafień. Gdy nie ma nic nowego, jest wyszarzona, a po najechaniu na nią widać wyjaśnienie: **Nic nowego od Twojej wizyty** z czasem ostatniej wizyty, **Nic nowego w ostatnich siedmiu dniach** albo **Nie udało się wczytać nowych trafień**.
 
-Po lewej stronie trafienia widać miniaturę źródła. W prawym górnym rogu znajdziesz datę i godzinę wykrycia oraz nazwę wydawcy lub źródła. Niebieskie tło wyróżnia dopasowane słowa w tytule i cytacie. Zaznaczenie obejmuje jedną krótką frazę. W podsumowaniu najważniejszy fakt może być pogrubiony, a kilka ustaleń może tworzyć listę. Pod cytatem znajdziesz podsumowanie konkretnego trafienia. W opinii wskazuje ono postulat autora, w decyzji jej skutek, a w zawiadomieniu etap sprawy. Gdy materiał zawiera jedynie informację o wpłynięciu pisma, opis ogranicza się do tego zdarzenia. Kliknij wiersz, aby pod opisem przeczytać zapisane przez system uzasadnienie dopasowania. Przycisk **Pokaż w źródle** otwiera publikację, dokument lub nagranie. W przypadku interpelacji, odpowiedzi sejmowej i obwieszczenia z Monitora Polskiego otwiera się tekst w Persate z zaznaczonym cytatem. Jeśli w tekście nie uda się go odnaleźć, czytnik wyświetli informację. Kliknij miniaturę dokumentu, aby otworzyć go na zaznaczonym cytacie. Jeśli trafienie ma dodatkowe cytaty, **Pokaż więcej fragmentów** rozwija ich listę. Wybranie cytatu otwiera dokument w tym miejscu, gdy Persate ustaliło jego położenie. Dla wypowiedzi z ustalonym czasem nagranie otwiera się w odpowiednim momencie.
+Ikona filtra po prawej stronie paska zakładek otwiera filtry bieżącej zakładki. Liczba na ikonie podaje, ile filtrów jest aktywnych. **Wyczyść** przywraca domyślne filtry zakładki, łącznie z datami, a **Gotowe** zamyka panel. Dzień wybrany w zakładce **Trafienia** i sprawa wybrana w zakładce **Aktywność** zostają, dopóki nie zostaną usunięte krzyżykiem. Daty są wspólne dla zakładek **Trafienia**, **Sprawy** i **Aktywność**; domyślnie obejmują ostatnie 30 dni.
 
-Kliknij w dowolnym miejscu wiersza, aby rozwinąć lub zwinąć szczegóły trafienia. Możesz też przejść do tytułu klawiszem Tab i nacisnąć Enter lub spację.
+| Zakładka | Filtry |
+|---|---|
+| **Nowe** | **Sprawy** — sprawy z nowymi trafieniami wraz z ich liczbą oraz **Bez sprawy**; **Rodzaj** |
+| **Trafienia** | **Daty**; **Sprawa** — jedna sprawa albo **Bez sprawy**; **Sortuj według** — **Od najnowszych** (**Od najstarszych** z dopiskiem **Jeszcze niedostępne**); **Rodzaj**; **Źródło** |
+| **Sprawy** | **Daty**; **Rodzaj sprawy**; **Pokaż też** — sprawy **Wyciszone** i **Zakończone** oprócz domyślnych (**Tylko aktywne sprawy**) |
+| **Aktywność** | **Daty**; **Źródło**; **Sprawa**, jeśli sprawę zastosowano z wykresu |
 
-* oznaczenia, czy zdarzenie jest powiązane ze sprawą (**Powiązane ze sprawą** lub **Niepowiązany sygnał**) oraz czy rozpoczyna zdarzenie, czy aktualizuje istniejące (**Zdarzenie źródłowe** lub **Zbiorcza aktualizacja**);
-* **Kontynuuj monitorowanie** z poleceniem **Monitoruj cały projekt** — gdy dopasowanie obejmuje tylko nowo dodany tekst projektu, polecenie przygotowuje osobny alert dla całego projektu;
-* Kilka trafień dotyczących tej samej wersji załącznika zajmuje jeden wiersz. Przyciski **PDF**, **DOC** lub **DOCX** pokazują cytat z wybranego pliku. Persate łączy różne formaty po potwierdzeniu, że zawierają tę samą wersję dokumentu.
+**Rodzaj** zawęża trafienia do kategorii **Pliki**, **Strony**, **Wystąpienia**, **Posty**, **Interpelacje i zapytania** albo **Zmiany etapu**. **Źródło** grupuje źródła w kategorie **Rząd i urzędy**, **Proces legislacyjny**, **Parlament**, **Media społecznościowe** i **Inne źródła**, z liczbą trafień w każdej; filtr pojawia się, gdy dostępne są liczby dla okresu.
+
+Zakładki **Sprawy** i **Aktywność** zawsze obejmują okres kończący się dziś, o długości od 7 do 365 dni. Jeśli wybrane daty są inne, zakładka informuje, jakie dni pokazuje, a lista trafień zachowuje wybrane daty.
+
+## Nowe
+
+Zakładka **Nowe** zbiera trafienia wykryte od ostatniej wizyty na stronie alertu. Jeśli nie ma wizyty, z którą można porównać, za nowe uznawane są trafienia z ostatnich siedmiu dni. Otwarcie strony zapisuje wizytę, więc przy następnej widać to, co pojawiło się później.
+
+Wiersz liczb u góry podaje nowe trafienia, sprawy, do których należą, nowe sprawy oraz najbliższy zapowiedziany termin.
+
+Poniżej pasek pokazuje ostatnie dwa tygodnie i najbliższy tydzień. Linie przerywane oznaczają wcześniejsze wizyty, ostatnia z nich jest podpisana **Twoja wizyta**, a linia ciągła oznacza chwilę obecną (**teraz**). Każde trafienie to kropka w chwili wykrycia, w osobnym wierszu dla każdej sprawy. Nowe trafienia są niebieskie, a pierścienie oznaczają zapowiedziane terminy. Po najechaniu na kropkę lub pierścień widać datę i sprawę. Pasek można przeciągnąć w bok, żeby zobaczyć inne dni, albo przesuwać klawiszami strzałek.
+
+Wybranie niebieskiej kropki przewija listę poniżej do tego trafienia i na chwilę je wyróżnia. Z klawiatury strzałki przechodzą między nowymi trafieniami, a **Enter** pokazuje wybrane.
+
+Nowe trafienia są pogrupowane według spraw; trafienia bez sprawy są na końcu. Nagłówek sprawy pokazuje jej rodzaj i tytuł, oznaczenie **Nowa** albo **Wróciła**, jeśli dotyczy, wiersz z rodzajem sprawy, etapem projektu i najbliższym zapowiedzianym terminem oraz liczbę nowych trafień. Wybranie nagłówka zwija lub rozwija trafienia sprawy. Przy kilku sprawach nad listą pojawiają się przyciski **Zwiń wszystkie sprawy** i **Rozwiń wszystkie sprawy**. Same trafienia działają tak jak w zakładce **Trafienia**, z tą różnicą, że w obrębie sprawy nie mają oznaczenia sprawy ani **Nowe**, a w każdej sprawie rozwinięte może być jedno trafienie naraz.
+
+## Trafienia
+
+Zakładka **Trafienia** zawiera trafienia alertu z wybranych dat, od najnowszych. Kolejne trafienia wczytują się podczas przewijania. Jeśli część z nich jest nowa, pojawia się na początku pod nagłówkiem **Nowe** — z liczbą nowych trafień, gdy nie zastosowano filtrów — a pozostałe są pod nagłówkiem **Wcześniej**.
+
+Sprawa lub dzień wybrane w innym miejscu strony — z trafienia, z osi czasu w zakładce **Sprawy** albo z wykresu w zakładce **Aktywność** — pojawiają się jako znacznik nad listą. Krzyżyk w znaczniku usuwa ten filtr.
+
+### Wiersz trafienia
+
+* **Miniatura** — po lewej stronie. Pokazuje obraz, jeśli jest dostępny, na przykład pierwszą stronę dokumentu, portret mówcy, zdjęcie konta na X albo logo instytucji; w pozostałych przypadkach ikonę rodzaju trafienia. Wybranie miniatury otwiera dokument lub źródło.
+* **Data i wydawca** — w prawym górnym rogu: czas wykrycia trafienia (**dziś**, **wczoraj** albo data, z godziną) oraz wydawca.
+* **Tytuł i cytat** — tytuł, a pod nim dopasowany fragment w cudzysłowie. Wyróżnienie oznacza dopasowaną frazę w tytule i cytacie.
+* **Podsumowanie** — pod cytatem krótka informacja o tym, co wnosi to źródło. Najważniejszy fakt może być pogrubiony, a kilka ustaleń może tworzyć listę.
+* **Oznaczenia i polecenia** — **Nowe** przy trafieniu wykrytym od ostatniej wizyty, **Pokaż w źródle**, **Pokaż więcej fragmentów**, gdy trafienie przytacza kolejne fragmenty, przyciski formatów dla wspólnego załącznika oraz sprawa trafienia. Wybranie sprawy otwiera zakładkę **Trafienia** zawężoną do tej sprawy; sprawa, która pojawiła się od ostatniej wizyty, ma opis **Nowa sprawa:** z tytułem. Trafienie bez sprawy ma oznaczenie **Bez sprawy**. Gdy wydawcą jest sama sprawa, w miejscu sprawy widać ikonę folderu.
+
+### Rozwinięcie trafienia
+
+Kliknięcie w dowolnym miejscu wiersza poza odnośnikami i przyciskami rozwija lub zwija trafienie; można też przejść do tytułu klawiszem Tab i nacisnąć Enter lub spację. Jednocześnie rozwinięte jest jedno trafienie. Rozwinięte trafienie pokazuje pełny tytuł i cytat, a pod podsumowaniem zapisane uzasadnienie dopasowania. W zależności od trafienia może też zawierać:
+
+* wydawcę i autorstwo źródła;
+* **Pasujące części dokumentu** — gdy dopasowało się kilka części dokumentu, z krótkim fragmentem każdej;
+* **Nieodczytane pliki** — pliki źródła, których nie udało się odczytać, więc dopasowanie opiera się na czytelnej części. Takie trafienie ma oznaczenie **Dokument niepełny**;
+* **Kontynuuj monitorowanie** z poleceniem **Monitoruj cały projekt** — gdy dopasowanie obejmuje tylko nowo dodany tekst projektu, polecenie otwiera kreator alertu z prośbą o monitorowanie całego projektu jako osobnego alertu;
+* informację, że minął okres przechowywania fragmentu, z odesłaniem do źródła.
+
+### Podgląd źródła
+
+**Pokaż w źródle** otwiera materiał, z którego pochodzi trafienie.
+
+Dokument, który Persate może wyświetlić, otwiera się w panelu bocznym w całości, z zaznaczonymi cytatami trafienia, w miejscu cytatu. Lista **Zaznaczone w dokumencie** obok zawiera wszystkie zaznaczone miejsca z numerami stron; wybranie pozycji przenosi do niej. Przy kilku miejscach pasek narzędzi dokumentu pokazuje bieżącą pozycję, na przykład **1 / 3**, z przyciskami poprzedniego i następnego miejsca. Przycisk w nagłówku panelu otwiera oryginalne źródło. Jeśli cytatu nie da się dokładnie odnaleźć, panel o tym informuje, a dokument otwiera się na stronie 1.
+
+W przypadku pozostałych trafień **Pokaż w źródle** otwiera stronę źródła. Interpelacje, zapytania i odpowiedzi, obwieszczenia z dzienników urzędowych oraz inne teksty czytane przez Persate otwierają się w Persate z wyróżnionym cytatem; jeśli nie uda się go tam odnaleźć, czytnik wyświetla komunikat **Nie udało się odnaleźć tego cytatu w tekście źródłowym.** Wystąpienie otwiera się w nagraniu w miejscu wypowiedzi.
+
+**Pokaż więcej fragmentów** wyświetla pozostałe cytaty trafienia, a **Ukryj fragmenty** je zwija. Wybranie cytatu otwiera dokument lub tekst w tym miejscu, gdy Persate ustaliło jego położenie.
+
+Kilka trafień dotyczących tej samej wersji załącznika zajmuje jeden wiersz. Przyciski **PDF**, **DOC** lub **DOCX** pokazują cytat z wybranego pliku.
+
+### Wystąpienia
+
+Rozwinięte trafienie z wystąpienia pokazuje nagranie obok transkrypcji, a w wąskiej kolumnie nad nią. Odtwarzacz otwiera się na początku wypowiedzi i czeka na włączenie odtwarzania. **Otwórz w nagraniu** otwiera całe nagranie w tym miejscu.
+
+Transkrypcja podaje mówcę, datę i czas w nagraniu, z zaznaczeniem, że jest przybliżony, gdy granice wypowiedzi mogą się różnić o kilka sekund. Przytoczone fragmenty są wyróżnione w wypowiedzi. **Pokaż całą wypowiedź** odsłania pominięte części, a **Pokaż, co powiedziano przed i po** dodaje sąsiednie wypowiedzi w sekcjach **Tuż przed** i **Tuż po**.
+
+Jeśli moment wypowiedzi w nagraniu nie jest znany, trafienie o tym informuje i zamiast odtwarzacza oferuje **Otwórz nagranie**. Jeśli nagrania nie da się odtworzyć, odtwarzacz zastępuje krótka informacja, a transkrypcja pozostaje.
+
+### Karty źródeł
+
+Niektóre rozwinięte trafienia pokazują kartę z najważniejszymi danymi źródła:
+
+* **Wpis na X** — imię i nazwisko oraz nazwa konta autora, data publikacji i przycisk **Otwórz na X**.
+* **Ogłoszenie o zamówieniu** albo **Ogłoszenie o wyniku postępowania** — ogłoszenia o zamówieniach publicznych: rejestr, tytuł, **Numer ogłoszenia**, **Zamawiający** oraz **Termin składania ofert** albo **Wartość umowy**, z przyciskiem **Otwórz ogłoszenie**.
+* **Interpelacja**, **Zapytanie poselskie** albo **Pytanie parlamentarne** — numer, etap (**Odpowiedź** albo **Pytanie z odpowiedzią**), gdy trafienie dotyczy odpowiedzi, **Adresat**, **Autor** albo **Autor odpowiedzi**, z przyciskami **Otwórz w Legislacji** i **Otwórz źródło**.
 
 ## Ocena dopasowania
 
-Najedź na wiersz lub przejdź do niego klawiszem Tab. W miejscu daty i wydawcy pojawi się zielony haczyk **Trafne**, a pod nim czerwony krzyżyk **Nietrafne**. Na ekranie dotykowym obie ikony są widoczne od razu. Ocena zapisuje się po wybraniu ikony. Po wybraniu **Nietrafne** obok krzyżyka pojawi się pole komentarza. Jeśli chcesz wyjaśnić ocenę, wpisz kilka słów i wybierz **Zapisz**.
+Po najechaniu na trafienie lub przejściu do niego klawiszem Tab w miejscu daty i wydawcy pojawia się zielony haczyk **Trafne**, a pod nim czerwony krzyżyk **Nietrafne**. Na ekranie dotykowym oba przyciski są widoczne stale. Ocena zapisuje się po wybraniu przycisku.
 
-## Konfigurowanie
+Wybranie **Nietrafne** otwiera dodatkowo okienko **Dlaczego to nie jest trafne?** z opcjonalnym polem komentarza. Aby dodać komentarz, należy wpisać kilka słów i wybrać **Zapisz**; zamknięcie okienka zachowuje ocenę bez komentarza.
 
-Bezpośrednio po zapisaniu alert może wyświetlać komunikat **Ten alert jest konfigurowany** z informacją, że monitorowanie rozpocznie się automatycznie po zakończeniu konfiguracji. Nie jest wymagane żadne działanie.
+Trafienie ocenione jako **Nietrafne**, razem z trafieniami o tej samej treści, po odświeżeniu strony znika z list osoby, która je oceniła. Inne osoby nadal je widzą.
 
-## Stany pustego widoku i błędu
+## Sprawy
 
-* **Brak zdarzeń wywołujących alert** — alert nie zarejestrował jeszcze żadnego dopasowania. Dopasowania pojawiają się w tym miejscu w miarę ich wykrywania.
-* **Brak zdarzeń pasujących do tego filtra.** — alert ma zdarzenia, ale żadne nie należy do tej sekcji. Należy sprawdzić drugą sekcję.
+Zakładka **Sprawy** przedstawia sprawy alertu na jednej osi czasu, otwartej na dniu dzisiejszym. Kolumna po lewej nazywa każdą sprawę ikoną rodzaju, tytułem i oznaczeniami: **Nowa** albo **Wróciła**, **Wyciszona** albo **Zakończona** oraz **Przypięta**. Drugi wiersz podaje rodzaj sprawy i etap projektu. Po prawej każda sprawa ma pasek od pierwszego do ostatniego trafienia w okresie, kropkę dla każdego trafienia (niebieską, jeśli jest nowe od ostatniej wizyty), romb dla zmiany etapu i pierścień dla zapowiedzianego terminu. Weekendy są zacienione. Przycisk **Legenda** u góry kolumny objaśnia oznaczenia, a po najechaniu na znacznik widać jego szczegóły. Kolejne sprawy wczytują się podczas przewijania w dół.
+
+Wybranie nazwy sprawy lub jednego z jej znaczników otwiera zakładkę **Trafienia** zawężoną do tej sprawy. Z klawiatury strzałki w górę i w dół przechodzą między sprawami, strzałki w lewo i w prawo — między znacznikami sprawy, a Enter otwiera trafienia sprawy.
+
+Sprawy wyciszone i zakończone dołączają do osi czasu po wybraniu ich w filtrze **Pokaż też**. Jeśli żadna sprawa nie ma historii w okresie, komunikat podaje, ile spraw z jednym trafieniem jest na liście trafień.
+
+## Aktywność
+
+Zakładka **Aktywność** zbiera liczby alertu z wybranych dat na kartach:
+
+* **Co śledzi ten alert** — wykres od źródeł przez reguły do ich rozstrzygnięć, a pod nim cztery liczby: **Trafienia w okresie**, **Nowe od wizyty**, **Sprawy z trafieniami** i **Sprawdzone materiały**.
+* **Sprawdzone od** określonej daty (albo **Sprawdzone w** podanej liczbie dni) — liczba materiałów przeczytanych przez alert i odpowiedzi jego reguł: **Pasuje**, **Nie pasuje**, **Pominięto**, a jeśli wystąpią, także **Czeka** i **Błąd**. **Dowód analizy** otwiera panel boczny z tymi liczbami, przyczynami pominięcia części treści i listą treści. Każdą pozycję można rozwinąć, żeby zobaczyć odpowiedź każdej reguły, wraz z przyciskiem **Otwórz źródło**.
+* **Trafienia według źródeł** — trafienia z okresu według źródła, z którego pochodzą.
+* **Najbardziej aktywne sprawy** — sprawy z największą liczbą trafień w okresie. Niebieska część paska i liczba *+n* oznaczają trafienia nowe od ostatniej wizyty.
+* **Kiedy przychodzą trafienia** — trafienia według dnia tygodnia i godziny wykrycia; ciemniejsze pole oznacza więcej trafień. Przycisk informacji podaje też najbardziej ruchliwy czas oraz, jeśli został zmierzony, czas od publikacji do wykrycia.
+* **Trafienia dzień po dniu** — linia z liczbą trafień każdego dnia. Lista nad wykresem pozwala pokazać jedną grupę źródeł, a linia przerywana pokazuje te same dni okres wcześniej, jeśli dostępna jest ich historia.
+
+Każda karta ma przycisk informacji (**O tej karcie**) z objaśnieniem liczb. Karty **Co śledzi ten alert**, **Kiedy przychodzą trafienia** i **Trafienia dzień po dniu** mają też widok tabeli (**Pokaż jako tabelę**). Oznaczenie w rodzaju **90 dni** wskazuje kartę obejmującą krótszy okres niż wybrane daty, a **Wszystkie sprawy** lub **Wszystkie źródła** — kartę, która nie uwzględnia bieżącego filtra.
+
+Wskazanie źródła, sprawy, dnia, godziny, reguły lub linii przepływu pokazuje jego udział na pozostałych kartach; karty bez takiego podziału są przygaszone. Kliknięcie lub Enter przypina wskazany element. U dołu zakładki pojawia się wtedy pasek z napisem **Przypięte:** i nazwą elementu oraz poleceniami:
+
+* **Filtruj stronę według tego** — dla źródła lub sprawy: stosuje je jako filtr zakładki **Aktywność**, widoczny jako znacznik nad kartami;
+* **Pokaż trafienia** — dla źródła, sprawy lub dnia: otwiera zakładkę **Trafienia** zawężoną do tego elementu.
+
+Krzyżyk na pasku, ponowne wybranie przypiętego elementu lub klawisz Esc odpina go.
+
+## Praca z Advisorem
+
+Gdy strona alertu jest otwarta w karcie Advisora, jej elementy można dołączyć do rozmowy obok. Na rozmowę można przeciągnąć trafienie (jego miniaturę, tytuł lub cytat), nagłówek sprawy w zakładce **Nowe**, nazwę sprawy w zakładce **Sprawy** albo tytuł karty w zakładce **Aktywność**. Trafienia, nagłówki spraw w zakładce **Nowe** i karty w zakładce **Aktywność** mają też przycisk **Przeanalizuj w Advisorze**, który dołącza element bez przeciągania. Szczegóły opisano w sekcji [Przeciąganie materiałów do rozmowy](/pl/advisor/conversations#przeciąganie-materiałów-do-rozmowy).
+
+## Na telefonie
+
+Na telefonie, w wąskim oknie i w karcie Advisora nazwa, opis i polecenia alertu znajdują się na początku treści, pod paskiem zakładek, a pozostałą część panelu bocznego otwiera przycisk **Ustawienia alertu**. Na telefonie i w wąskim oknie przyciski oceny są w osobnym wierszu pod tekstem każdego trafienia. Na telefonie stronę odświeża się, przeciągając ją w dół.
+
+## Stany ładowania, pustego widoku i błędu
+
+Podczas wczytywania w miejscu treści widać zarysy zakładek i list.
+
+* **Ten alert jest konfigurowany** — pojawia się w zakładce **Trafienia** bezpośrednio po zapisaniu, z informacją, że monitorowanie rozpocznie się automatycznie po zakończeniu konfiguracji. Alerty dla pojedynczego obiektu wyświetlają na przykład **Śledzenie tego projektu jest konfigurowane**. Nie jest wymagane żadne działanie.
+* **Brak zdarzeń wywołujących alert** — alert nie zarejestrował jeszcze żadnego trafienia. Trafienia pojawiają się w tym miejscu w miarę ich wykrywania.
+* **Brak trafień** — alert ma trafienia, ale żadne nie spełnia filtrów. To samo oznacza **Brak nowych trafień dla wybranych filtrów** w zakładce **Nowe** i **Brak spraw** w zakładce **Sprawy**.
+* **Ten alert nie ma spraw z historią w tym okresie.** — żadna sprawa nie ma paska na osi czasu dla wybranych dat.
+* **Brak trafień w tym okresie.** — karta w zakładce **Aktywność** nie ma danych dla wybranych dat. **Jeszcze niedostępne.** oznacza, że liczby karty nie są dostępne.
+* **Ten alert nie ma jeszcze reguł, więc nie ma przepływu do narysowania.** — alert nie ma reguł, z których powstaje wykres.
+* **Nie udało się wczytać trafień.**, **Nie udało się wczytać nowych trafień.**, **Nie udało się wczytać spraw.**, **Nie udało się wczytać aktywności.** — nie udało się wczytać treści zakładki; należy odświeżyć stronę. **Nie udało się wczytać kolejnych trafień.** i **Nie udało się wczytać kolejnych spraw.** pojawiają się na końcu listy, której dalsza część się nie wczytała.
+* **Nie udało się wczytać tego okresu, więc lista nie jest do niego ograniczona.** — w zakładce **Trafienia** lista nie jest wtedy ograniczona do okresu. W zakładkach **Sprawy** i **Aktywność** widać wcześniej wczytany okres, a komunikat podaje, ile dni obejmuje.
+* **Nie udało się wczytać liczb. Wykres pokazuje, co czytają reguły.** — wykres pokazuje reguły bez liczb.
+* **Nie udało się otworzyć dokumentu** — panel dokumentu nie wczytał pliku. Należy wybrać **Spróbuj ponownie** albo otworzyć dokument u źródła. Inne komunikaty w panelu informują, że dokument jest jeszcze przygotowywany, że otwiera się zbyt wiele dokumentów, że jest większy, niż otwiera przeglądarka dokumentów, albo że nie można go tu wyświetlić.
 * **Nie znaleziono alertu** — nie udało się wczytać alertu: mógł zostać usunięty lub odnośnik jest nieaktualny. Należy wrócić do listy w module Monitorowanie.
