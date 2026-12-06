@@ -1,6 +1,6 @@
 ---
 title: Alert detail
-description: The alert page — the side panel with settings, access and sensitivity, the New, Hits, Cases and Activity tabs, rating hits, and passing hits to the Advisor.
+description: The alert page — the side panel with settings, access and sensitivity, the New, Hits, Cases and Activity tabs, the history of a hit's analysis, rating hits, and passing hits to the Advisor.
 ---
 
 Selecting an alert in the Tracker opens its page. Four tabs — **New**, **Hits**, **Cases**, and **Activity** — fill the content column, and the side panel beside them holds the alert's actions, description, and settings. Each tab has its own address, so reloading the page or using the browser's back button returns to the same tab. Filters and dates are not part of the address, so a reload returns them to their defaults.
@@ -14,7 +14,7 @@ From top to bottom, the panel shows the actions, the alert's name and descriptio
 Owners and authorized administrators see three actions at the top of the panel:
 
 * **Edit alert** — opens the conversation-based editor. See [Create and edit alerts](/alerts/creating-alerts#edit-an-alert).
-* **Pause** / **Resume** — stops or restarts the recording of new hits. Existing hits stay available.
+* **Pause** / **Resume** — stops or restarts the recording of new hits. Existing hits stay available. A paused alert without a monitoring rule is resumed by reviewing and saving its rule; see [Older alerts](/alerts/creating-alerts#older-alerts).
 * **Delete alert** — asks for confirmation, then permanently deletes the alert's monitoring configuration and saved matches and returns to the alert list. This cannot be undone.
 
 Other viewers see **Shared alert · read-only** or **System-managed alert · read-only** instead.
@@ -101,13 +101,31 @@ A case or a day chosen elsewhere on the page — from a hit, the **Cases** timel
 
 ### Open a hit
 
-Click anywhere in the row that is not a link or button to expand or collapse it, or move to the title with Tab and press Enter or Space. One hit is open at a time. The open hit shows the full title and quotation and, below the summary, the recorded reason for the match. Depending on the hit, it can also show:
+Click anywhere in the row that is not a link or button to expand or collapse it, or move to the title with Tab and press Enter or Space. One hit is open at a time. The open hit shows the full title and quotation and, below the summary, the reason recorded for the match under **Explanation saved with this event**. Depending on the hit, it can also show:
 
 * the source's publisher and attribution;
 * **Matching parts of the document** — when several parts of a document matched, with a short excerpt of each;
 * **Files not read** — files of the source that could not be read, so the match rests on the readable part. **Partial document** marks such a hit;
 * **Continue tracking** with **Track full project** — when a match covers only newly introduced text in a project, this opens the alert creator with a request to track the whole project as a separate alert;
-* a note that the excerpt has passed its retention window, with a pointer to the source.
+* a note that the excerpt has passed its retention window, with a pointer to the source;
+* the history of the hit's analysis, described below.
+
+### Analysis history of a hit
+
+An open hit can show the detailed answers that stand behind it.
+
+**Recorded analysis** lists the answers of the alert's rules that are linked to this event, newest first. Each answer shows whether the rule matched (**The rule matched** or **The rule did not match**), which step decided, the date, and what the alert did with the answer: **Event created** or **Added to an existing event**. The rule's own explanation follows, as written. **Notification delivery is unknown.** marks an answer whose link to the event was recorded later, without a record of whether a notification was delivered. At most 20 answers are listed; when more are linked, **More answers are linked to this event than listed here.** appears. If the answers cannot be loaded, **The answers could not be loaded.** appears with **Try again**.
+
+When no answer list can be shown, **Detailed analysis** gives the reason in one sentence:
+
+| Message | Meaning |
+|---|---|
+| **This event predates detailed analysis records, which began on 28 November 2026. Its explanation was saved with the event.** | The event was recorded before detailed answers were kept. Its saved explanation is what remains. |
+| **The event has a saved explanation. A link to the detailed analysis has not been recorded.** | No detailed answer has been linked to the event yet. |
+| **Event details are available. No linked analysis details are available.** | The event and its saved explanation are available, but no detailed answer is linked to it. |
+| **Analysis details are unavailable to you.** | The event concerns a file that the account cannot open now, so its analysis is not shown. |
+
+When an event has no saved explanation, the part of the sentence about the explanation is left out. Older events therefore show less: an event recorded before 28 November 2026 has only its saved explanation.
 
 ### View the source
 
@@ -158,7 +176,7 @@ Faded and finished cases join the timeline through **Show also** in the filters.
 **Activity** gathers the alert's numbers for the chosen dates in cards:
 
 * **What this alert tracks** — the graph from sources through rules to their decisions, with four figures beneath it: **Hits in the period**, **New since your visit**, **Cases with hits**, and **Content checked**.
-* **Checked since** a date (or **Checked in** a number of days) — how many pieces of content the alert read and how its rules answered: **Matched**, **Did not match**, **Left out**, and, when they occur, **Waiting** and **Could not be checked**. **Proof of analysis** opens a side panel with these counts, the reasons some content was not checked, and the content list. Each item there expands to show how each rule answered, with **Open source**.
+* **Checked since** a date (or **Checked in** a number of days) — how many pieces of content the alert read and how its rules answered: **Matched**, **Did not match**, **Left out**, and, when they occur, **Waiting** and **Could not be checked**. **Proof of analysis** opens a side panel with these counts, the reasons some content was not checked, and the content list. Each item there expands to show how each rule answered, with **Open source**, and what the alert did with each answer: **Event created**, **Added to an existing event**, **Rejected**, **Event withheld**, **Evaluated without publishing an event**, or **Historical evaluation**. **The answer was recorded. What the alert did next is unknown.** marks an answer for which no outcome was recorded, and **Notification delivery is unknown.** a link to an event without a record of whether a notification was delivered.
 * **Hits by source** — the period's hits by the source they came from.
 * **Most active cases** — the cases with the most hits in the period. The blue part of each bar and the *+n* figure show the hits that are new since your last visit.
 * **When hits arrive** — hits by weekday and time of detection, darker for more. Its information button also gives the busiest time and, when measured, the time from publication to detection.
@@ -172,6 +190,15 @@ Pointing at a source, case, day, hour, rule, or flow line shows its share in the
 * **Show the hits** — for a source, a case, or a day: opens **Hits** filtered to it.
 
 Select the X on the bar, select the pinned item again, or press Escape to release it.
+
+## How long detailed answers are kept
+
+For each piece of content an alert checks, each of its rules gives a detailed answer: the answers shown under **Recorded analysis** and in **Proof of analysis**.
+
+* An answer that created an event, or was added to an existing event, is kept as long as that event exists.
+* Every other detailed answer is kept for 90 days from when it was recorded.
+
+Deleting a file, the alert, or the organization's account removes the related answers as before. A link to an event does not keep them.
 
 ## Work with the Advisor
 

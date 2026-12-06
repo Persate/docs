@@ -33,7 +33,7 @@ If exactly one person, institution, RCL project, or parliamentary question is pi
 * **Sensitivity** — **Precise** (the default), **Balanced**, or **Broad**. See [Match sensitivity](/alerts/alert-detail#match-sensitivity).
 * **Notifications** — **Every event** notifies once when a new event is first detected (the default), **Escalations** notifies only when an event becomes materially more important, and **Digest** keeps immediate notifications quiet and includes events in the digest.
 
-Select **Start tracking** to create the alert. When the object can join an existing alert, **Tracking destination** also offers **Add this case to an existing alert**; that alert keeps its current audience, threshold, and discovery policy, and the button changes to **Add to alert**.
+Select **Start tracking** to create the alert. An alert created this way is saved with a rule for exactly the chosen object, so no further rule is needed. When the object can join an existing alert, **Tracking destination** also offers **Add this case to an existing alert**; that alert keeps its current audience, threshold, and discovery policy, and the button changes to **Add to alert**.
 
 The same dialog opens from tracking actions elsewhere in Persate, for example **Track person** on a stakeholder profile or **Track this question** on a parliamentary question.
 
@@ -62,6 +62,8 @@ When the draft is complete, the panel shows the contract that will be saved:
 
 Select **Create alert** at the bottom of the panel. A short reply such as *save* in the conversation has the same effect once the contract is complete. The alert page opens after saving; its status can show **SETTING UP** until the monitoring definition is ready. Match sensitivity and access can be adjusted on the alert page later.
 
+An alert is saved only with a **monitoring rule**: at least one rule in the contract that says what counts as a match. A goal or a list of keywords alone is not enough. Persate checks the contract before saving. When something is missing, nothing is saved and the text typed so far is kept; the reason appears above the save button and in a short notice, and the button stays unavailable until the alert is changed. On a phone, the alert contract opens. The messages are listed under [When the alert cannot be saved yet](#when-the-alert-cannot-be-saved-yet).
+
 If the alert covers part of what an existing alert already monitors, Persate shows **You already have an alert that covers part of this.** and asks **What would you like to do?**:
 
 * **Open the existing alert**;
@@ -71,6 +73,11 @@ If the alert covers part of what an existing alert already monitors, Persate sho
 
 ## When the alert cannot be saved yet
 
+* **Add a monitoring rule before saving this alert.** — the contract has no rule yet. Describe in the conversation what should count as a match, review the rule Persate adds to the contract, and save again.
+* **Review the proposed monitoring rule before saving.** — the alert was written in the earlier free-text form. Persate has turned it into a proposed rule and placed it in the contract's rules. Check its conditions, change them if needed, and save.
+* **Choose at least one item to watch before saving this alert.** — pin at least one person, institution, project, or question for the alert to watch.
+* **No source available to your organization can check this rule's condition. Change the condition or its sources before saving.** — change the condition or the sources in the conversation or in the panel.
+* **This alert cannot be saved as it is. Correct it in the editor and try again.** — correct the contract in the panel and save again.
 * **Needs refinement** or **This alert needs refinement.** — the request contains a combination of conditions that cannot be executed accurately. Clarify in the conversation which conditions must apply together and which should be monitored independently; Persate keeps the original scope and checks the alert again.
 * **The alert could not be prepared.** — the description is kept. Try again or refine the scope in the conversation.
 * **Choose at least one group, or select Only me.** — shared access needs at least one group.
@@ -79,7 +86,7 @@ If the alert covers part of what an existing alert already monitors, Persate sho
 
 ## Other ways to start an alert
 
-* **From the Advisor.** When a conversation with the [Advisor](/advisor) leads to a monitoring request, the Advisor can show a card that opens the creator with the request already filled in. Review it and send it.
+* **From the Advisor.** When a conversation with the [Advisor](/advisor) leads to a monitoring request, the Advisor can show a card that opens the creator with the request already filled in. Review it and send it. An alert saved by the Advisor, or by an AI app connected through [MCP](/mcp), needs a monitoring rule in the same way; without one, nothing is saved.
 * **From a matched event.** When a match covers only newly added text in a project, the event offers **Track full project**. See [Alert detail](/alerts/alert-detail).
 * **From other modules.** Tracking actions on stakeholder profiles and legislative items open the **Alert creation** dialog described above.
 
@@ -96,6 +103,16 @@ Select **Edit alert** on the alert page, or **Edit** in the alert list. The edit
 3. Reply with an explicit save instruction, for example *save the changes*. The alert page opens once the update is confirmed.
 
 Editing requires management rights. A shared alert shows **This alert was shared with you. Only its owner or an authorized tenant admin can edit it.**, and a system-managed alert shows **This system-managed alert cannot be edited.** If access information has not loaded, editing is blocked so that the audience cannot be changed by accident; refresh the alert and try again. If an update is not confirmed, **Save didn't complete — the alert wasn't updated. Please try again.** appears and the saved alert stays unchanged.
+
+Saving a change to what the alert monitors needs a monitoring rule, and the messages under [When the alert cannot be saved yet](#when-the-alert-cannot-be-saved-yet) apply. Renaming an alert, changing its description or access, pausing it, and deleting it work without one.
+
+## Older alerts
+
+Since 6 December 2026, every new alert and every saved change to what an alert monitors needs a monitoring rule. Alerts saved earlier are not changed:
+
+* An enabled alert keeps monitoring as before. The requirement applies only when what it monitors is edited and saved.
+* An alert written in the earlier free-text form receives a proposed rule when it is edited: **Review the proposed monitoring rule before saving.**
+* A paused alert without a monitoring rule cannot be resumed with **Resume**. Select **Edit alert**, review the proposed rule, and save: saving the reviewed rule turns monitoring on again.
 
 
 ## Learn through the tutorials
