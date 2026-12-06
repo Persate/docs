@@ -1,6 +1,6 @@
 ---
 title: Wgląd w alert
-description: Strona alertu — panel boczny z ustawieniami, dostępem i czułością, zakładki Nowe, Trafienia, Sprawy i Aktywność, ocena trafień i przekazywanie ich do Advisora.
+description: Strona alertu — panel boczny z ustawieniami, dostępem i czułością, zakładki Nowe, Trafienia, Sprawy i Aktywność, historia analizy trafienia, ocena trafień i przekazywanie ich do Advisora.
 ---
 
 Wybranie alertu w module Monitorowanie otwiera jego stronę. Kolumnę treści wypełniają cztery zakładki — **Nowe**, **Trafienia**, **Sprawy** i **Aktywność** — a panel boczny obok nich zawiera polecenia, opis i ustawienia alertu. Każda zakładka ma własny adres, więc odświeżenie strony lub przycisk Wstecz w przeglądarce wraca do tej samej zakładki. Filtry i daty nie są częścią adresu, więc po odświeżeniu wracają do ustawień domyślnych.
@@ -14,7 +14,7 @@ Panel pokazuje kolejno: polecenia, nazwę i opis alertu, jego źródła i reguł
 Właściciel i uprawnieni administratorzy widzą u góry panelu trzy polecenia:
 
 * **Edytuj alert** — otwiera edycję w formie rozmowy. Szczegóły opisano w sekcji [Edycja alertu](/pl/alerts/creating-alerts#edycja-alertu).
-* **Wstrzymaj** / **Wznów** — zatrzymuje lub wznawia rejestrowanie nowych trafień. Dotychczasowe trafienia pozostają dostępne.
+* **Wstrzymaj** / **Wznów** — zatrzymuje lub wznawia rejestrowanie nowych trafień. Dotychczasowe trafienia pozostają dostępne. Wstrzymany alert bez reguły monitorowania włącza się ponownie przez sprawdzenie i zapisanie jego reguły; szczegóły opisano w sekcji [Starsze alerty](/pl/alerts/creating-alerts#starsze-alerty).
 * **Usuń alert** — po potwierdzeniu trwale usuwa konfigurację monitorowania i zapisane dopasowania alertu, a następnie wraca do listy alertów. Operacji nie można cofnąć.
 
 Pozostałe osoby widzą w tym miejscu oznaczenie **Udostępniony alert · tylko do odczytu** albo **Alert zarządzany przez system · tylko do odczytu**.
@@ -101,13 +101,31 @@ Sprawa lub dzień wybrane w innym miejscu strony — z trafienia, z osi czasu w 
 
 ### Rozwinięcie trafienia
 
-Kliknięcie w dowolnym miejscu wiersza poza odnośnikami i przyciskami rozwija lub zwija trafienie; można też przejść do tytułu klawiszem Tab i nacisnąć Enter lub spację. Jednocześnie rozwinięte jest jedno trafienie. Rozwinięte trafienie pokazuje pełny tytuł i cytat, a pod podsumowaniem zapisane uzasadnienie dopasowania. W zależności od trafienia może też zawierać:
+Kliknięcie w dowolnym miejscu wiersza poza odnośnikami i przyciskami rozwija lub zwija trafienie; można też przejść do tytułu klawiszem Tab i nacisnąć Enter lub spację. Jednocześnie rozwinięte jest jedno trafienie. Rozwinięte trafienie pokazuje pełny tytuł i cytat, a pod podsumowaniem zapisane uzasadnienie dopasowania, opatrzone etykietą **Wyjaśnienie zapisane ze zdarzeniem**. W zależności od trafienia może też zawierać:
 
 * wydawcę i autorstwo źródła;
 * **Pasujące części dokumentu** — gdy dopasowało się kilka części dokumentu, z krótkim fragmentem każdej;
 * **Nieodczytane pliki** — pliki źródła, których nie udało się odczytać, więc dopasowanie opiera się na czytelnej części. Takie trafienie ma oznaczenie **Dokument niepełny**;
 * **Kontynuuj monitorowanie** z poleceniem **Monitoruj cały projekt** — gdy dopasowanie obejmuje tylko nowo dodany tekst projektu, polecenie otwiera kreator alertu z prośbą o monitorowanie całego projektu jako osobnego alertu;
-* informację, że minął okres przechowywania fragmentu, z odesłaniem do źródła.
+* informację, że minął okres przechowywania fragmentu, z odesłaniem do źródła;
+* historię analizy trafienia, opisaną poniżej.
+
+### Historia analizy trafienia
+
+Rozwinięte trafienie może pokazywać szczegółowe odpowiedzi, na których się opiera.
+
+**Zapisana analiza** wymienia odpowiedzi reguł alertu powiązane z tym zdarzeniem, od najnowszej. Przy każdej odpowiedzi widać, czy reguła pasuje (**Reguła pasuje** albo **Reguła nie pasuje**), który etap ją rozstrzygnął, datę oraz to, co alert zrobił z odpowiedzią: **Utworzono zdarzenie** albo **Dołączono do istniejącego zdarzenia**. Dalej następuje uzasadnienie reguły w oryginalnym brzmieniu. Komunikat **Nie wiadomo, czy powiadomienie zostało dostarczone.** oznacza odpowiedź, której powiązanie ze zdarzeniem zapisano później, bez informacji o dostarczeniu powiadomienia. Lista obejmuje najwyżej 20 odpowiedzi; jeśli powiązanych jest więcej, pojawia się komunikat **Z tym zdarzeniem powiązano więcej odpowiedzi, niż tu pokazano.** Gdy odpowiedzi nie da się wczytać, pojawia się komunikat **Nie udało się wczytać odpowiedzi.** z przyciskiem **Spróbuj ponownie**.
+
+Gdy listy odpowiedzi nie można pokazać, sekcja **Szczegółowa analiza** podaje przyczynę w jednym zdaniu:
+
+| Komunikat | Znaczenie |
+|---|---|
+| **To zdarzenie poprzedza szczegółowe zapisy analizy, prowadzone od 28 listopada 2026 r. Wyjaśnienie zapisano razem ze zdarzeniem.** | Zdarzenie zarejestrowano, zanim zaczęto przechowywać szczegółowe odpowiedzi. Dostępne jest zapisane przy nim wyjaśnienie. |
+| **Wyjaśnienie zapisano razem ze zdarzeniem. Nie zapisano jeszcze powiązania ze szczegółową analizą.** | Ze zdarzeniem nie powiązano jeszcze żadnej szczegółowej odpowiedzi. |
+| **Szczegóły zdarzenia są dostępne. Powiązane szczegóły analizy są niedostępne.** | Zdarzenie i zapisane przy nim wyjaśnienie są dostępne, ale nie powiązano z nim żadnej szczegółowej odpowiedzi. |
+| **Szczegóły analizy są dla Ciebie niedostępne.** | Zdarzenie dotyczy pliku, którego konto nie może obecnie otworzyć, dlatego analiza nie jest pokazywana. |
+
+Gdy przy zdarzeniu nie zapisano wyjaśnienia, część zdania o wyjaśnieniu jest pomijana. Starsze zdarzenia pokazują więc mniej: zdarzenie zarejestrowane przed 28 listopada 2026 r. ma tylko zapisane przy nim wyjaśnienie.
 
 ### Podgląd źródła
 
@@ -158,7 +176,7 @@ Sprawy wyciszone i zakończone dołączają do osi czasu po wybraniu ich w filtr
 Zakładka **Aktywność** zbiera liczby alertu z wybranych dat na kartach:
 
 * **Co śledzi ten alert** — wykres od źródeł przez reguły do ich rozstrzygnięć, a pod nim cztery liczby: **Trafienia w okresie**, **Nowe od wizyty**, **Sprawy z trafieniami** i **Sprawdzone materiały**.
-* **Sprawdzone od** określonej daty (albo **Sprawdzone w** podanej liczbie dni) — liczba materiałów przeczytanych przez alert i odpowiedzi jego reguł: **Pasuje**, **Nie pasuje**, **Pominięto**, a jeśli wystąpią, także **Czeka** i **Błąd**. **Dowód analizy** otwiera panel boczny z tymi liczbami, przyczynami pominięcia części treści i listą treści. Każdą pozycję można rozwinąć, żeby zobaczyć odpowiedź każdej reguły, wraz z przyciskiem **Otwórz źródło**.
+* **Sprawdzone od** określonej daty (albo **Sprawdzone w** podanej liczbie dni) — liczba materiałów przeczytanych przez alert i odpowiedzi jego reguł: **Pasuje**, **Nie pasuje**, **Pominięto**, a jeśli wystąpią, także **Czeka** i **Błąd**. **Dowód analizy** otwiera panel boczny z tymi liczbami, przyczynami pominięcia części treści i listą treści. Każdą pozycję można rozwinąć, żeby zobaczyć odpowiedź każdej reguły, wraz z przyciskiem **Otwórz źródło**, oraz to, co alert zrobił z każdą odpowiedzią: **Utworzono zdarzenie**, **Dołączono do istniejącego zdarzenia**, **Odrzucono**, **Zdarzenie zatrzymane przed publikacją**, **Oceniono bez publikowania zdarzenia** albo **Ocena historyczna**. Komunikat **Zapisano odpowiedź. Nie wiadomo, jak zareagował alert.** oznacza odpowiedź, przy której nie zapisano dalszego przebiegu, a **Nie wiadomo, czy powiadomienie zostało dostarczone.** — powiązanie ze zdarzeniem bez informacji o dostarczeniu powiadomienia.
 * **Trafienia według źródeł** — trafienia z okresu według źródła, z którego pochodzą.
 * **Najbardziej aktywne sprawy** — sprawy z największą liczbą trafień w okresie. Niebieska część paska i liczba *+n* oznaczają trafienia nowe od ostatniej wizyty.
 * **Kiedy przychodzą trafienia** — trafienia według dnia tygodnia i godziny wykrycia; ciemniejsze pole oznacza więcej trafień. Przycisk informacji podaje też najbardziej ruchliwy czas oraz, jeśli został zmierzony, czas od publikacji do wykrycia.
@@ -172,6 +190,15 @@ Wskazanie źródła, sprawy, dnia, godziny, reguły lub linii przepływu pokazuj
 * **Pokaż trafienia** — dla źródła, sprawy lub dnia: otwiera zakładkę **Trafienia** zawężoną do tego elementu.
 
 Krzyżyk na pasku, ponowne wybranie przypiętego elementu lub klawisz Esc odpina go.
+
+## Jak długo przechowywane są szczegółowe odpowiedzi
+
+Dla każdej treści sprawdzonej przez alert każda jego reguła udziela szczegółowej odpowiedzi. Te odpowiedzi widać w sekcji **Zapisana analiza** i w panelu **Dowód analizy**.
+
+* Odpowiedź, która utworzyła zdarzenie albo została dołączona do istniejącego zdarzenia, jest przechowywana tak długo jak to zdarzenie.
+* Pozostałe szczegółowe odpowiedzi są przechowywane przez 90 dni od ich zapisania.
+
+Usunięcie pliku, alertu albo konta organizacji nadal od razu usuwa związane z nimi odpowiedzi, także te powiązane ze zdarzeniem.
 
 ## Praca z Advisorem
 

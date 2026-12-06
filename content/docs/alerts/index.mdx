@@ -15,6 +15,8 @@ A contract consists of one or more rules. A rule can combine:
 * topics the material must concern;
 * the sources and material types to check, for example Sejm speeches and recordings, legislative prints, RCL projects and documents, official publications, ministry and office publications, parliamentary questions, social media posts, or company files.
 
+An alert is saved only when its contract contains at least one such monitoring rule. Alerts saved before this requirement are not changed; see [Older alerts](/alerts/creating-alerts#older-alerts).
+
 Each rule runs independently: material needs to match only one rule to create an event. Which sources are available depends on the organization; the [Sources](/sources) ledger shows their current state.
 
 ## The alert list
@@ -83,5 +85,5 @@ Organization administrators manage external processing permissions under **Setti
 
 ## Pages in this section
 
-* **[Create and edit alerts](/alerts/creating-alerts)** — the conversation-based creator, the alert contract, exact-object tracking, drafts, and editing.
-* **[Alert detail](/alerts/alert-detail)** — the alert page: the side panel with settings, access, and sensitivity, the New, Hits, Cases, and Activity tabs, and match feedback.
+* **[Create and edit alerts](/alerts/creating-alerts)** — the conversation-based creator, the alert contract and its monitoring rule, exact-object tracking, drafts, editing, and older alerts.
+* **[Alert detail](/alerts/alert-detail)** — the alert page: the side panel with settings, access, and sensitivity, the New, Hits, Cases, and Activity tabs, the history of a hit's analysis, match feedback, and how long detailed answers are kept.

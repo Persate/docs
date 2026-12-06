@@ -33,7 +33,7 @@ Jeśli przed wysłaniem prośby przypięto dokładnie jedną osobę, instytucję
 * **Czułość** — **Precyzyjna** (domyślnie), **Zrównoważona** albo **Szeroka**. Znaczenie poziomów opisano na stronie [Wgląd w alert](/pl/alerts/alert-detail).
 * **Powiadomienia** — **Każde zdarzenie** oznacza jedno powiadomienie przy pierwszym wykryciu nowego zdarzenia (domyślnie), **Istotne zmiany** — powiadomienie tylko wtedy, gdy zdarzenie staje się wyraźnie ważniejsze, a **Zestawienie** — brak powiadomień natychmiastowych i ujęcie zdarzeń w zestawieniu.
 
-Przycisk **Rozpocznij monitorowanie** tworzy alert. Jeśli obiekt można dołączyć do istniejącego alertu, sekcja **Docelowy alert** oferuje także opcję **Dodaj tę sprawę do istniejącego alertu**; wybrany alert zachowuje dotychczasowych odbiorców, próg i zasady wyszukiwania, a przycisk zmienia się na **Dodaj do alertu**.
+Przycisk **Rozpocznij monitorowanie** tworzy alert. Tak utworzony alert zostaje zapisany z regułą obejmującą dokładnie wybrany obiekt, więc nie wymaga dodatkowej reguły. Jeśli obiekt można dołączyć do istniejącego alertu, sekcja **Docelowy alert** oferuje także opcję **Dodaj tę sprawę do istniejącego alertu**; wybrany alert zachowuje dotychczasowych odbiorców, próg i zasady wyszukiwania, a przycisk zmienia się na **Dodaj do alertu**.
 
 To samo okno otwierają polecenia monitorowania w innych częściach Persate, na przykład **Śledź osobę** w profilu interesariusza lub **Śledź to pytanie** przy interpelacji lub zapytaniu poselskim.
 
@@ -62,6 +62,8 @@ Po zakończeniu szkicu panel przedstawia kontrakt, który zostanie zapisany:
 
 Alert zapisuje przycisk **Utwórz alert** u dołu panelu. Gdy kontrakt jest kompletny, ten sam efekt daje krótka odpowiedź w rozmowie, na przykład *zapisz*. Po zapisie otwiera się strona alertu; do czasu przygotowania definicji monitorowania jego status może brzmieć **KONFIGUROWANIE**. Czułość dopasowania i dostęp można później zmienić na stronie alertu.
 
+Alert można zapisać tylko z **regułą monitorowania**, czyli co najmniej jedną regułą w kontrakcie, która określa, co liczy się jako dopasowanie. Sam cel albo lista słów kluczowych nie wystarcza. Przed zapisem Persate sprawdza kontrakt. Jeśli czegoś brakuje, nic nie zostaje zapisane, a wpisany tekst pozostaje bez zmian; przyczyna pojawia się nad przyciskiem zapisu i w krótkim komunikacie, a przycisk pozostaje niedostępny do czasu zmiany alertu. Na telefonie otwiera się kontrakt alertu. Komunikaty opisano w sekcji [Gdy alertu nie można jeszcze zapisać](#gdy-alertu-nie-można-jeszcze-zapisać).
+
 Jeśli nowy alert częściowo pokrywa się z istniejącym, Persate wyświetla komunikat **Masz już alert obejmujący część tego zakresu.** i pytanie **Co chcesz zrobić?** z opcjami:
 
 * **Otwórz istniejący alert**;
@@ -71,6 +73,11 @@ Jeśli nowy alert częściowo pokrywa się z istniejącym, Persate wyświetla ko
 
 ## Gdy alertu nie można jeszcze zapisać
 
+* **Przed zapisaniem alertu dodaj regułę monitorowania.** — kontrakt nie zawiera jeszcze reguły. Należy opisać w rozmowie, co ma się liczyć jako dopasowanie, sprawdzić regułę dodaną przez Persate do kontraktu i ponownie zapisać alert.
+* **Przed zapisaniem sprawdź proponowaną regułę monitorowania.** — alert zapisano we wcześniejszej formie opisowej. Persate przekształcił go w proponowaną regułę i umieścił ją wśród reguł kontraktu. Należy sprawdzić jej warunki, w razie potrzeby je zmienić i zapisać alert.
+* **Przed zapisaniem alertu wybierz co najmniej jeden obiekt do obserwowania.** — należy przypiąć co najmniej jedną osobę, instytucję, projekt lub interpelację albo zapytanie, które alert ma obserwować.
+* **Żadne źródło dostępne w Twojej organizacji nie może sprawdzić warunku tej reguły. Przed zapisaniem zmień warunek lub jego źródła.** — warunek albo źródła należy zmienić w rozmowie lub w panelu.
+* **Tego alertu nie można zapisać w obecnej postaci. Popraw go w edytorze i spróbuj ponownie.** — kontrakt należy poprawić w panelu i ponownie zapisać alert.
 * **Do doprecyzowania** lub **Ten alert wymaga dopracowania.** — prośba zawiera połączenie warunków, którego nie da się wykonać dokładnie i wiarygodnie. Należy wyjaśnić w rozmowie, które warunki mają obowiązywać razem, a które mają być śledzone niezależnie; Persate zachowa pierwotny zakres i ponownie sprawdzi alert.
 * **Nie udało się przygotować alertu.** — opis zostaje zachowany. Należy spróbować ponownie albo doprecyzować zakres w rozmowie.
 * **Wybierz co najmniej jedną grupę lub opcję Tylko ja.** — dostęp współdzielony wymaga co najmniej jednej grupy.
@@ -79,7 +86,7 @@ Jeśli nowy alert częściowo pokrywa się z istniejącym, Persate wyświetla ko
 
 ## Inne sposoby rozpoczęcia
 
-* **Z Advisora.** Gdy rozmowa z [Advisorem](/pl/advisor) prowadzi do prośby o monitorowanie, Advisor może wyświetlić kartę, która otwiera kreator z wypełnioną prośbą. Prośbę należy sprawdzić i wysłać.
+* **Z Advisora.** Gdy rozmowa z [Advisorem](/pl/advisor) prowadzi do prośby o monitorowanie, Advisor może wyświetlić kartę, która otwiera kreator z wypełnioną prośbą. Prośbę należy sprawdzić i wysłać. Alert zapisywany przez Advisora albo przez aplikację AI połączoną przez [MCP](/pl/mcp) także wymaga reguły monitorowania; bez niej nic nie zostaje zapisane.
 * **Z dopasowanego zdarzenia.** Gdy dopasowanie obejmuje tylko nowo dodany tekst projektu, zdarzenie oferuje polecenie **Monitoruj cały projekt**. Szczegóły opisano na stronie [Wgląd w alert](/pl/alerts/alert-detail).
 * **Z innych modułów.** Polecenia monitorowania w profilach interesariuszy i przy pozycjach legislacyjnych otwierają opisane wyżej okno **Tworzenie alertu**.
 
@@ -96,6 +103,16 @@ Edycję otwiera przycisk **Edytuj alert** na stronie alertu albo polecenie **Edy
 3. Odpowiedzieć jednoznacznym poleceniem zapisu, na przykład *zapisz zmiany*. Strona alertu otwiera się po potwierdzeniu aktualizacji.
 
 Edycja wymaga uprawnień do zarządzania alertem. Przy alercie udostępnionym pojawia się komunikat **Ten alert został Ci udostępniony. Może go edytować tylko właściciel lub uprawniony administrator organizacji.**, a przy alercie zarządzanym przez system — **Nie można edytować alertu zarządzanego przez system.** Jeśli informacje o dostępie nie zostały wczytane, edycja jest zablokowana, aby nie zmienić przypadkowo grona odbiorców; należy odświeżyć alert i spróbować ponownie. Jeśli aktualizacja nie zostanie potwierdzona, pojawia się komunikat **Zapis nie został ukończony — alert nie został zaktualizowany. Spróbuj ponownie.**, a zapisany alert pozostaje bez zmian.
+
+Zapisanie zmiany zakresu monitorowania wymaga reguły monitorowania; obowiązują wtedy komunikaty z sekcji [Gdy alertu nie można jeszcze zapisać](#gdy-alertu-nie-można-jeszcze-zapisać). Zmiana nazwy, opisu lub dostępu, wstrzymanie i usunięcie alertu nie wymagają reguły.
+
+## Starsze alerty
+
+Od 6 grudnia 2026 r. każdy nowy alert i każda zapisywana zmiana zakresu monitorowania wymagają reguły monitorowania. Alerty zapisane wcześniej nie zostały zmienione:
+
+* Włączony alert działa jak dotąd. Wymóg dotyczy go dopiero przy edycji i zapisaniu zakresu monitorowania.
+* Alert zapisany we wcześniejszej formie opisowej otrzymuje przy edycji proponowaną regułę: **Przed zapisaniem sprawdź proponowaną regułę monitorowania.**
+* Wstrzymanego alertu bez reguły monitorowania nie można włączyć przyciskiem **Wznów**. Należy wybrać **Edytuj alert**, sprawdzić proponowaną regułę i zapisać alert; zapisanie sprawdzonej reguły ponownie włącza monitorowanie.
 
 ## Nauka z lekcjami
 
