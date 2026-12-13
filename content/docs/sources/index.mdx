@@ -3,7 +3,30 @@ title: Sources
 description: Check which data sources Persate covers, how complete their data is, and where each source is used.
 ---
 
-The source catalogue is a read-only overview of the data sources Persate works with: what each source contains, whether it is currently available, how much of it is covered, and which parts of the platform use it. Open **Settings**, then select **Sources** under **PLATFORM**. The catalogue is available to every member of the organization. It does not connect cloud drives and does not change how sources are configured.
+Open **Settings**, then select **Sources** under **PLATFORM**. Every member can check what the catalogue covers and where Persate uses each source. Workspace admins with access to Alerts can also manage public sources for their organization.
+
+## Workspace alert sources
+
+1. Under **Workspace alert sources**, select **Manage sources**. If the list already contains sources, select **Add source**.
+2. Select the type and give the source a distinct name, such as *Energy bulletin*. Use a public HTTPS address without passwords or access tokens.
+3. Select **Add source** and check the status. The first successful check records the content already there. Alerts cover later changes. If monitoring is pending or in test mode, the panel explains when delivery is available.
+
+| Type | What to provide | What can trigger an alert |
+| --- | --- | --- |
+| **Web page** | The address of one page | New or replaced text on that page, including its title. Persate skips menus and scripts. It does not follow links or detect text that only disappeared. |
+| **RSS or Atom** | The address of an RSS 1.0, RSS 2.0 or Atom feed | A new or edited entry. Persate reads the title, summary and article text in the feed. It does not open the linked page or attachments. |
+| **YouTube channel** | A channel ID beginning with `UC` or the channel's `/channel/` URL | A published video's title or description. Spoken content and comments are outside this check. |
+| **LinkedIn profile** | A profile or company URL and a public RSS or Atom feed authorized to supply its posts | Posts in the feed that link back to the selected profile. A profile URL alone cannot supply the posts. |
+
+When matching topics, Persate also uses the categories the publisher assigned to each RSS or Atom entry. Changing only those categories sends no alert.
+
+To track a source, open a blank alert and select **Start with a workspace source**. Only sources ready to send alerts appear here. Select *Energy bulletin* to fill in a request for every update. You can edit it before submitting, for example to ask for updates about offshore wind permits.
+
+Check the source and conditions in the preview before saving. Workspace sources cover changes after the first successful check. Examples in the preview come only from other sources that support historical search. To include a new source in an alert with a fixed list, edit that alert.
+
+**Pause** stops checks. **Resume** starts with a fresh check and skips changes made during the pause. **Remove source** keeps past alerts in the history. Adding the same address again creates a new source, so rules that named the old one need updating.
+
+The list holds up to 64 sources per workspace, including paused sources. After a successful check, Persate schedules the next one in ten minutes. Checks can run later when the queue is busy. A failed check shows the next attempt. If a feed contains conflicting versions of the same entry, Persate skips that entry and checks the rest. The source shows a warning. Changes that disappear between checks can be missed.
 
 ## Reading the table
 
