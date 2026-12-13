@@ -3,7 +3,30 @@ title: Źródła
 description: Sprawdzanie, które źródła danych obejmuje Persate, jak kompletne są ich dane i gdzie każde źródło jest wykorzystywane.
 ---
 
-Katalog źródeł to przegląd tylko do odczytu, obejmujący źródła danych wykorzystywane przez Persate: zawartość każdego źródła, jego bieżącą dostępność, zakres danych oraz części platformy, które z niego korzystają. Katalog otwiera się przez **Ustawienia** → **PLATFORMA** → **Źródła**. Jest dostępny dla wszystkich członków organizacji. Nie służy do podłączania dysków w chmurze i nie zmienia konfiguracji źródeł.
+Katalog otwiera się w **Ustawieniach**, w sekcji **PLATFORMA** pod pozycją **Źródła**. Każdy członek organizacji może sprawdzić, co zawiera dane źródło i które moduły z niego korzystają. Administrator z dostępem do alertów może też dodać publiczne źródła dla swojej organizacji.
+
+## Źródła alertów organizacji
+
+1. W sekcji **Źródła alertów organizacji** wybrać **Zarządzaj źródłami**. Jeśli na liście są już źródła, wybrać **Dodaj źródło**.
+2. Wybrać typ i nadać źródłu unikalną nazwę, np. *Biuletyn energetyczny*. Podać publiczny adres HTTPS bez haseł i tokenów dostępu.
+3. Wybrać **Dodaj źródło** i sprawdzić stan. Przy pierwszym udanym odczycie Persate zapamiętuje aktualną zawartość. Alerty obejmują późniejsze zmiany. Jeśli organizacja czeka na włączenie monitorowania lub trwa tryb testowy, panel informuje o braku powiadomień.
+
+| Typ | Co podać | Co może wywołać alert |
+| --- | --- | --- |
+| **Strona internetowa** | Adres jednej strony | Nowy lub zmieniony tekst na stronie, w tym tytuł. Persate pomija menu i skrypty. Nie otwiera odnośników i nie wykrywa samego usunięcia tekstu. |
+| **RSS lub Atom** | Adres kanału RSS 1.0, RSS 2.0 lub Atom | Nowy lub zmieniony wpis. Persate czyta tytuł, streszczenie i tekst artykułu podane w kanale. Nie otwiera strony pod odnośnikiem ani załączników. |
+| **Kanał YouTube** | Identyfikator kanału zaczynający się od `UC` lub adres kanału z `/channel/` | Tytuł lub opis opublikowanego filmu. Monitorowanie nie obejmuje wypowiedzi w filmie ani komentarzy. |
+| **Profil LinkedIn** | Adres profilu osoby lub firmy oraz publiczny kanał RSS lub Atom, z którego organizacja ma prawo pobierać wpisy | Wpisy w kanale z odnośnikiem pozwalającym przypisać je do wybranego profilu. Sam adres profilu nie wystarczy do pobierania wpisów. |
+
+Przy dopasowaniu tematu Persate uwzględnia też kategorie, które wydawca przypisał do konkretnego wpisu w kanale RSS lub Atom. Sama zmiana kategorii nie wywołuje alertu.
+
+W pustym formularzu nowego alertu wybrać **Zacznij od źródła organizacji**. Lista zawiera tylko źródła gotowe do wysyłania alertów. Po wybraniu źródła *Biuletyn energetyczny* w polu pojawi się prośba o wszystkie aktualizacje. Przed wysłaniem można ją doprecyzować, np. ograniczyć temat do pozwoleń na morskie farmy wiatrowe.
+
+Przed zapisaniem sprawdzić źródło i warunki w podglądzie. W źródłach organizacji Persate śledzi zmiany od pierwszego udanego odczytu. Przykłady w podglądzie pochodzą jedynie z pozostałych źródeł, w których można przeszukać archiwum. Aby rozszerzyć alert z ustaloną listą źródeł, należy go edytować.
+
+**Wstrzymaj** zatrzymuje sprawdzanie. Po wybraniu **Wznów** Persate ponownie odczytuje bieżącą zawartość i pomija zmiany z okresu przerwy. Po wybraniu **Usuń źródło** wcześniejsze alerty pozostają w historii. Ponowne dodanie tego samego adresu tworzy nowe źródło i wymaga aktualizacji reguł wskazujących poprzednie źródło.
+
+Limit 64 źródeł na organizację obejmuje też wstrzymane źródła. Po udanym odczycie Persate planuje kolejny za dziesięć minut. Przy dużej liczbie zleceń odczyt może się opóźnić. Po nieudanym odczycie na liście widać termin kolejnej próby. Jeśli kanał zawiera sprzeczne wersje tego samego wpisu, Persate pomija ten wpis i sprawdza pozostałe. Przy źródle pojawia się ostrzeżenie. Zmiana może też umknąć, jeśli zniknie między odczytami.
 
 ## Odczytywanie tabeli
 
