@@ -28,7 +28,7 @@ A toolset is a group of related tools that is enabled as a whole.
 | **Alerts** | Alerts available to the user and their events, and coverage previews for new alerts; with write access, creating, editing, and deleting alerts. An alert is saved only with a monitoring rule. A post is not turned into an alert directly: choose what to monitor about the post, then review and save the rule in the alert creator |
 | **Workspace** | Files and documents the user can open, with search, reading, the events found in them, and analysis of the tables in spreadsheets and documents; the source catalogue, the team directory, personal preferences, and notifications; with write access, changing preferences and marking notifications as read or archiving them |
 | **Labs** | The research Labs available to the organization |
-| **Administration** | Members, groups, and invitations; with write access, changing member roles, groups, and group membership, inviting members, revoking invitations, and renaming the organization. Requires an administrator account |
+| **Administration** | Administrators can view members, groups and invitations. To manage roles, groups, membership and invitations or rename the organization, they need write access and a connection approved with two-step verification |
 | **Research** | Cohort studies of public sources assessed by Persate's assessment model, with their counts and original passages, and reading many resources returned by other tools in one call; with write access, starting and cancelling studies. See [Cohort studies and bulk reads](#cohort-studies-and-bulk-reads) |
 
 Every tool works with the signed-in user's permissions: a toolset does not open data that the user cannot see in Persate.
@@ -75,32 +75,41 @@ The steps follow the English interface of each app. These menus change from time
 
 ### ChatGPT
 
-Create the connection in ChatGPT on the web. OpenAI decides which plans and workspaces can add a custom MCP server; if the **Add** menu has no **Add custom MCP server** option, the plan or the ChatGPT workspace administrator does not offer it.
+Open [Plugins](https://chatgpt.com/plugins) in ChatGPT on the web. If your workspace already offers the Persate plugin, use it and go to step 4.
 
-1. Open the **Plugins** page (the @ icon in the left sidebar, or `chatgpt.com/plugins`) and select **Add → Add custom MCP server**.
-2. Enter a name, for example *Persate*. Under **Connection**, keep **Server URL** selected and enter `https://api.persate.com/mcp`. Keep **OAuth** as the authentication method. The icon, the description and **Advanced OAuth settings** can stay empty.
-3. At the bottom of the dialog, check **I understand and want to continue**, then select **Create as a plugin**.
-4. Complete the Persate sign-in and consent.
-5. In a new conversation, type `@Persate` and choose the plugin from the suggestions.
+To add a custom server, your ChatGPT plan and workspace must allow it. Persate also checks which clients your organization accepts. A new custom plugin may have a different return address from the official Persate plugin. If your organization allows only verified clients, check with your Persate administrator before continuing.
+
+1. In **Plugins**, select **+ → Add custom MCP server**.
+2. Enter *Persate* as the name and `https://api.persate.com/mcp` as the **Server URL**. Choose **OAuth**. Leave the advanced OAuth fields empty.
+3. Review the warning. To continue, select **I understand and want to continue**, then **Create as a plugin**.
+4. Open Persate in your personal or workspace **Plugins**. If it is not installed yet, select **+** to install it. When prompted, sign in to Persate, check your organization, the data areas and the permissions, then approve access.
+5. Start a new conversation with plugin access. If ChatGPT offers **Chat** and **Work**, choose **Work**. Type `@Persate` and select the plugin.
+
+[OpenAI's setup guide](https://developers.openai.com/plugins/deploy/connect-chatgpt) explains how to add and test a server.
 
 ### Claude
 
-The steps apply to Claude on the web, Claude Desktop, and the Claude mobile apps.
+If Persate is already in **Connectors**, go to step 4. Otherwise, add it using the path for your plan.
 
-On Free, Pro, and Max plans:
+1. For an individual account, open **Connectors → + Add → Add custom connector**. On Team or Enterprise, an owner opens **Organization settings → Connectors → Add → Custom → Web**.
+2. Paste `https://api.persate.com/mcp` and select **Continue**.
+3. Check that the name is *Persate*. Select **OAuth** and **Automatic registration (DCR)**. Leave client credentials and extra headers empty. Select **Add**.
+4. Each member selects **Connect** next to Persate in **Connectors**, signs in to their own Persate account and reviews the permissions before approving access.
+5. In a conversation, open **+ → Connectors** and enable Persate.
 
-1. Open **Customize → Connectors** and select **Add custom connector**.
-2. Enter a name, for example *Persate*, and `https://api.persate.com/mcp` as the remote MCP server URL. Leave the OAuth client ID and secret empty. If the dialog shows authentication choices, choose **Sign in now** and **Register automatically**.
-3. Select **Add**. If the sign-in does not start, select **Connect** next to the new connector. Complete the Persate sign-in and consent.
-4. In a chat, select **+ → Connectors** and turn Persate on.
-
-On the Free plan, Claude allows one custom connector.
-
-On Team and Enterprise plans, an Owner adds the connector once in **Organization settings → Connectors** by selecting **Add → Custom → Web**, entering the server URL, and selecting **Add**. Each member then opens **Customize → Connectors**, finds Persate with the **Custom** label, selects **Connect**, and signs in with their own Persate account.
+See [Claude's connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) for plan and administrator controls.
 
 ### Claude Code
 
-Add the server:
+Choose one way to connect. The [Persate plugin](https://github.com/Persate/persate-claude) includes the server and 22 skills. To install it, run this command inside Claude Code.
+
+```text
+/plugin install persate --marketplace Persate/persate-claude
+```
+
+Open `/mcp`, select Persate and sign in. Review the organization and permissions before approving access. The plugin already includes the connection, so skip the server commands below.
+
+To connect only the server, run this command in a terminal.
 
 ```bash
 claude mcp add --transport http persate https://api.persate.com/mcp
@@ -108,7 +117,7 @@ claude mcp add --transport http persate https://api.persate.com/mcp
 
 Then run `/mcp` in Claude Code, select **persate**, choose **Authenticate**, and complete the sign-in and consent in the browser. The `claude mcp login persate` command starts the same sign-in from the shell.
 
-The server is added for the current project by default. To make it available in all projects, add it with `--scope user`:
+This command adds the server to the current project. To make it available in all projects, use `--scope user` when adding it.
 
 ```bash
 claude mcp add --transport http --scope user persate https://api.persate.com/mcp
@@ -156,11 +165,33 @@ When an AI app connects for the first time, it opens a Persate page in the brows
 
 Accounts with two-step verification confirm every new connection with a fresh authenticator code; a trusted browser is not enough. If no code was entered at a recent sign-in, **Allow** opens **Verify it’s you**: enter the current code, select **Verify and continue**, and select **Allow** again on the consent screen.
 
-Accounts without two-step verification approve without a code. Such a connection cannot reach company files: tools that search or read them are refused, while the other toolsets work as approved. To include company files, set up two-factor authentication under **Settings → Security & Privacy**, then connect the AI app again. Setting up two-factor authentication ends the account's existing AI app connections.
+Without two-step verification, you can still approve a connection. It cannot access company files or make administrative changes, even if it lists the tools. For example, an administrator with write access can pause an alert but cannot invite a member. To use these protected features, set up two-step verification under **Settings → Security & Privacy**. This ends your existing AI app connections. Connect each app again and confirm access with your authenticator code in Persate. Never paste the code into chat.
 
-ChatGPT and Claude are verified automatically. Other apps added as custom connectors usually register themselves, so the warning can appear for them. Allow access only when the name matches the app being connected. Do not allow a request that was not started intentionally, for example one opened from a link sent by someone else.
+Persate recognizes the official Persate plugin for ChatGPT and the hosted Claude connector by their registered return addresses. A custom connection can appear as **Unverified**, even if you gave it the same name. Only approve a connection you started yourself. If the app or the requested access is unexpected, deny the request.
 
 Select **Deny** to refuse access; the browser returns to the app without granting it. If the account is not eligible to connect, the page shows **Connection not available** with the reason, and **Return to app** returns to the displayed host without granting access. An invalid or expired request must be started again from the AI app.
+
+## First request and optional skills
+
+After approving the connection, try a read-only request.
+
+> Find a recent Polish Sejm print about energy. Give its term, number, title, latest documented stage, date and source link. Do not change any account data.
+
+Open the link to check that the title and number match. If nothing matches, narrow the topic or change the date range. An empty result covers only the queried sources and period.
+
+The server URL connects the tools. A **skill** is a separate set of instructions for the AI app. A plugin can include both. If the organization supplies a separate Persate skill package, install it once in the app that will use it. Claude supports [uploading a skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude) where enabled. A skill cannot grant access to data or change the scope of consent.
+
+## Preparing files from sources
+
+Read access is sufficient to collect evidence. The AI app creates the file if its plan and settings support the requested format. Otherwise, ask for editable text or a table.
+
+| Output | Example follow-up request |
+|---|---|
+| DOCX or PDF | Prepare a two-page brief on the selected bill. Separate current law from proposed changes. Cite each provision and identify unresolved questions. |
+| XLSX | Compare the two specified versions. Give both dates and links, the previous and proposed wording, and the practical effect. Put consultation comments on a separate sheet. |
+| PPTX | Prepare five slides for a team meeting. Show the timeline, dated decisions and upcoming steps. Include a source link on each slide. |
+
+Open the finished file, check its references and remove any data the intended audience should not see. Sharing a file requires a separate action.
 
 ## Disconnecting
 
@@ -168,7 +199,12 @@ Access tokens refresh automatically, so a connected AI app does not ask for sign
 
 To revoke access, open **Settings → MCP & AI apps** in Persate. **Connected AI apps** lists the AI apps allowed to use Persate on the user's behalf, with the dates they were connected, last used, and when the connection expires; self-registered apps that Persate has not verified carry an **Unverified** label. Select **Disconnect** next to an app, or **Disconnect all** when more than one is connected, and confirm. The app loses access to Persate within 30 seconds. **Manage AI connections** under **Settings → Security & Privacy** opens the same page.
 
-Removing the connector in the AI app (in Claude Code: `claude mcp remove persate`) stops using it there, but does not necessarily revoke the access already granted; disconnect it in **Connected AI apps** as well. Organization administrators can also disconnect members' AI apps under **Organization AI connections** on the **MCP access** page.
+Remove the connection in the AI app as well. In Claude Code, use the command that matches the installation method.
+
+* For the plugin, run `claude plugin disable persate` to turn it off or `claude plugin uninstall persate` to remove it.
+* For a server added with `claude mcp add`, run `claude mcp remove persate` in the same project.
+
+Neither action guarantees that an existing grant has been revoked. Disconnect the app in **Connected AI apps** in Persate. Administrators can also revoke access in **MCP access → Organization AI connections**.
 
 Connections also end when they expire; when the organization turns external MCP off or its settings no longer allow the user, the app, or the approved access; when the Persate account loses access to the organization; and when the account's password, two-step verification, or role changes.
 
@@ -184,13 +220,13 @@ To connect again, repeat the steps for the app.
 
 ## Troubleshooting
 
-* **Connection not available** — the page states the reason: external AI access is not enabled for the organization, the organization has not made any Persate data available to external AI apps, the organization does not allow this account to connect, or it does not allow this AI app. Ask the organization's administrator. ChatGPT and Claude are verified automatically. Other apps that register themselves, such as Codex or Claude Code, can connect only when the administrator turns on **Allow unverified clients**.
+* **Connection not available**. Check the reason shown. Ask your Persate administrator to check that MCP is enabled, at least one data area is available, and both your account and the client are allowed. A custom ChatGPT plugin, Codex or Claude Code may be unverified. If your organization accepts only verified clients, use an approved connection or ask your administrator which clients are permitted.
 * **Connection request unavailable** — the request has expired or is invalid. A connection request is valid for a limited time. Close the page and start the connection again from the AI app. Do not reuse an old sign-in page or bookmark.
 * The page says the app's return address is not allowed — Persate refused to send the browser back to an address it could not verify. Start the connection again from the AI app; if the message repeats, that app cannot be connected.
 * The sign-in page keeps returning — complete the sign-in on persate.com, including the authenticator code for accounts with two-step verification; the connection continues only after it. If the loop continues, sign in to persate.com in the same browser first, then start the connection again from the AI app.
 * **Verify it’s you** opens after **Allow** — accounts with two-step verification confirm each new connection with a fresh authenticator code. Enter the current code, then select **Allow** again.
-* Company-file tools are refused with a message that two-factor authentication is required — the connection was approved from an account without two-step verification. Set up two-factor authentication, then connect the app again.
-* Changes are refused — the organization allows only reading, or the connection was approved as read-only before the organization allowed changes. Disconnect the app and connect it again; the consent screen must show **Read and write access**.
+* **Company files or administrative changes require two-step verification.** Set it up in Persate and reconnect the app. For administrative changes, also check that you have an administrator account and write access.
+* **The app has read-only access.** Check whether the organization allows changes. If you connected before write access became available, reconnect the app and check for **Read and write access** on the consent screen.
 * Expected tools are missing — the toolset is not selected for the organization, it was enabled after the connection was approved, or the function or data source is not part of the organization's package. Ask the organization's administrator, or disconnect the app and connect it again to approve newly enabled toolsets. In ChatGPT, also check that Persate is selected in the conversation (`@Persate`); in Claude, that Persate is turned on for the current conversation.
 
 ## For AI agents
@@ -211,7 +247,7 @@ Connection details for MCP clients and AI agents:
 
 * A request without a valid access token receives `401 Unauthorized` with a `WWW-Authenticate` header that points to the protected resource metadata.
 * Send the `resource` value from the protected resource metadata as the resource indicator (RFC 8707) in authorization and token requests.
-* Every connection requires a Persate user to sign in and approve the consent screen in a browser. Users with two-step verification confirm the approval with a fresh authenticator code. A connection approved by a user without two-step verification cannot use company-file tools; they return the error code `file_mfa_required`. API keys are not accepted.
+* Sign in to Persate and approve the connection in a browser. Persate does not accept API keys. Check the enabled data areas, role and write permissions first. When a call fails because the connection lacks two-step verification, the error is `file_mfa_required` for company files or `grant_step_up_required` for administrative changes. A tool can appear in `tools/list` even if it requires this additional verification.
 * Request `mcp:write` together with `mcp:read` to ask for write access. It is granted only when the user's organization allows read and write access; otherwise, the token carries `mcp:read` only. Write tools appear in `tools/list` only when the token carries `mcp:write` and the organization allows changes.
 * Access tokens are short-lived; renew them with the refresh token. Refresh tokens can rotate on use, so always store the newest one. A refresh can keep or narrow the granted scopes, never widen them.
 * The tool list depends on the user's organization, package, enabled toolsets, approved access, and permissions. Call `tools/list` after connecting instead of assuming a fixed set of tools.
