@@ -75,32 +75,38 @@ Kroki opisują angielską wersję interfejsu każdej aplikacji. Nazwy menu co pe
 
 ### ChatGPT
 
-Połączenie tworzy się w ChatGPT w przeglądarce. O tym, w których planach i obszarach roboczych można dodać własny serwer MCP, decyduje OpenAI; jeśli menu **Add** nie zawiera opcji **Add custom MCP server**, plan lub administrator obszaru roboczego ChatGPT jej nie udostępnia.
+Jeśli obszar roboczy udostępnia już wtyczkę Persate, wystarczy ją połączyć. Dodawanie własnego serwera MCP zależy od planu i ustawień administratora obszaru roboczego.
 
-1. Otworzyć stronę **Plugins** (ikona @ na lewym pasku albo `chatgpt.com/plugins`) i wybrać **Add → Add custom MCP server**.
-2. Wpisać nazwę, np. *Persate*. W sekcji **Connection** pozostawić wybraną opcję **Server URL** i podać adres `https://api.persate.com/mcp`. Jako metodę uwierzytelniania pozostawić **OAuth**. Ikonę, opis i **Advanced OAuth settings** można pozostawić puste.
-3. Na dole okna zaznaczyć **I understand and want to continue**, a następnie wybrać **Create as a plugin**.
-4. Zalogować się do Persate i zatwierdzić zgodę.
+1. W przeglądarce otworzyć [Plugins](https://chatgpt.com/plugins) i wybrać **+ → Add custom MCP server**.
+2. Wpisać nazwę *Persate* i podać `https://api.persate.com/mcp` jako **Server URL**. Wybrać **OAuth**. Pola zaawansowane pozostawić puste.
+3. Przeczytać ostrzeżenie. Aby kontynuować, zaznaczyć **I understand and want to continue** i wybrać **Create as a plugin**.
+4. Zalogować się do Persate. Przed wyrażeniem zgody sprawdzić organizację, obszary danych i zakres dostępu.
 5. W nowej rozmowie wpisać `@Persate` i wybrać wtyczkę z podpowiedzi.
+
+[Instrukcja OpenAI](https://developers.openai.com/plugins/build/plugins) opisuje aktualne opcje konfiguracji wtyczek.
 
 ### Claude
 
-Kroki dotyczą Claude w przeglądarce, Claude Desktop i aplikacji mobilnych Claude.
+Jeśli Persate znajduje się już na liście **Connectors**, wystarczy wybrać **Connect** i się zalogować. W planach Team i Enterprise łącznik dodaje najpierw właściciel lub uprawniony administrator w **Organization settings → Connectors**. Każdy członek łączy własne konto Persate.
 
-W planach Free, Pro i Max:
+1. Otworzyć **Connectors** i wybrać **+ Add → Add custom connector**. Jeżeli aplikacja pyta o rodzaj połączenia, wybrać **Web**.
+2. Podać adres `https://api.persate.com/mcp`. Sprawdzić nazwę *Persate*, wybrać **OAuth** oraz **Automatic registration (DCR)**. Pola danych klienta i dodatkowych nagłówków pozostawić puste.
+3. Wybrać **Add**, a w razie potrzeby **Connect**. Zalogować się do Persate i sprawdzić zakres zgody.
+4. W rozmowie otworzyć **+ → Connectors** i włączyć Persate.
 
-1. Otworzyć **Customize → Connectors** i wybrać **Add custom connector**.
-2. Wpisać nazwę, np. *Persate*, oraz `https://api.persate.com/mcp` jako adres zdalnego serwera MCP. Pola identyfikatora i sekretu klienta OAuth pozostawić puste. Jeżeli okno pokazuje opcje uwierzytelniania, wybrać **Sign in now** oraz **Register automatically**.
-3. Wybrać **Add**. Jeżeli logowanie nie rozpocznie się samo, wybrać **Connect** przy nowym łączniku. Zalogować się do Persate i zatwierdzić zgodę.
-4. W czacie wybrać **+ → Connectors** i włączyć Persate.
-
-W planie Free Claude pozwala na jeden własny łącznik.
-
-W planach Team i Enterprise właściciel organizacji (Owner) dodaje łącznik jednorazowo w **Organization settings → Connectors**: wybiera **Add → Custom → Web**, podaje adres serwera i wybiera **Add**. Następnie każdy członek otwiera **Customize → Connectors**, odnajduje Persate z etykietą **Custom**, wybiera **Connect** i loguje się własnym kontem Persate.
+[Instrukcja Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) opisuje dostępność opcji w poszczególnych planach i uprawnienia administratorów.
 
 ### Claude Code
 
-Serwer dodaje się poleceniem:
+Wystarczy wybrać jeden sposób połączenia. [Wtyczka Persate](https://github.com/Persate/persate-claude) zawiera połączenie z serwerem i 22 zestawy instrukcji (skille). Aby ją zainstalować, należy wpisać w Claude Code poniższe polecenie.
+
+```text
+/plugin install persate --marketplace Persate/persate-claude
+```
+
+Następnie otworzyć `/mcp`, wybrać Persate i się zalogować. Przed zatwierdzeniem dostępu sprawdzić organizację oraz uprawnienia. Wtyczka zawiera już połączenie, więc dalsze polecenia dodawania serwera można pominąć.
+
+Aby połączyć sam serwer, w terminalu należy uruchomić poniższe polecenie.
 
 ```bash
 claude mcp add --transport http persate https://api.persate.com/mcp
@@ -108,7 +114,7 @@ claude mcp add --transport http persate https://api.persate.com/mcp
 
 Następnie należy uruchomić `/mcp` w Claude Code, wybrać **persate**, a potem **Authenticate**, dokończyć logowanie i zatwierdzić zgodę w przeglądarce. Polecenie `claude mcp login persate` uruchamia to samo logowanie z poziomu powłoki.
 
-Domyślnie serwer jest dodawany tylko dla bieżącego projektu. Aby był dostępny we wszystkich projektach, należy dodać go z opcją `--scope user`:
+To polecenie dodaje serwer do bieżącego projektu. Aby był dostępny we wszystkich projektach, należy dodać go z opcją `--scope user`.
 
 ```bash
 claude mcp add --transport http --scope user persate https://api.persate.com/mcp
@@ -161,6 +167,28 @@ Konta bez weryfikacji dwuetapowej zatwierdzają połączenie bez kodu. Takie po�
 ChatGPT i Claude są weryfikowane automatycznie. Inne aplikacje dodane jako własne łączniki zwykle rejestrują się samodzielnie, dlatego ostrzeżenie może się przy nich pojawić. Na dostęp należy zezwolić tylko wtedy, gdy nazwa odpowiada łączonej aplikacji. Nie należy zezwalać na żądanie, które nie zostało rozpoczęte celowo, np. otwarte z odnośnika przesłanego przez inną osobę.
 
 Wybranie **Odmów** odrzuca żądanie; przeglądarka wraca do aplikacji bez udzielenia dostępu. Gdy konto nie może się połączyć, strona wyświetla komunikat **Połączenie jest niedostępne** z przyczyną, a **Wróć do aplikacji** prowadzi z powrotem do wyświetlonego hosta bez udzielenia dostępu. Nieprawidłowe lub wygasłe żądanie trzeba rozpocząć ponownie z poziomu aplikacji AI.
+
+## Pierwsze pytanie i opcjonalne instrukcje
+
+Po zatwierdzeniu połączenia można sprawdzić odczyt na przykładzie pytania o druk sejmowy.
+
+> Znajdź w Persate najnowszy druk sejmowy dotyczący energetyki. Podaj kadencję, numer, tytuł, ostatni udokumentowany etap, datę i link do źródła. Nie zmieniaj danych na koncie.
+
+Po otwarciu linku należy sprawdzić zgodność tytułu i numeru. Jeśli wyszukiwanie nie zwróci wyników, można doprecyzować temat lub zmienić zakres dat. Pusty wynik dotyczy tylko przeszukanych źródeł i okresu.
+
+Podanie adresu serwera łączy aplikację z narzędziami. **Skill** to osobna instrukcja wykonania zadania dla aplikacji AI. Wtyczka może zawierać zarówno połączenie, jak i instrukcje. Jeśli organizacja udostępnia osobną paczkę instrukcji Persate, wystarczy zainstalować ją raz w wybranej aplikacji. W Claude można [wgrać własną instrukcję](https://support.claude.com/en/articles/12512180-use-skills-in-claude), o ile ta funkcja jest włączona. Instrukcja nie rozszerza uprawnień ani zakresu zgody.
+
+## Przygotowanie plików na podstawie źródeł
+
+Do zebrania materiałów wystarcza dostęp do odczytu. Plik tworzy aplikacja AI, jeżeli plan i ustawienia pozwalają na użycie wybranego formatu. W pozostałych przypadkach można poprosić o tekst do edycji lub tabelę.
+
+| Format | Przykład kolejnego polecenia |
+|---|---|
+| DOCX lub PDF | Przygotuj dwustronicową notatkę o wybranym projekcie. Oddziel obowiązujące przepisy od proponowanych zmian. Wskaż podstawę każdego wniosku i otwarte pytania. |
+| XLSX | Porównaj dwie wskazane wersje. Podaj obie daty i linki, poprzednie i proponowane brzmienie przepisów oraz skutki zmian. Uwagi z konsultacji umieść w osobnym arkuszu. |
+| PPTX | Przygotuj pięć slajdów na spotkanie zespołu. Pokaż przebieg prac, podjęte decyzje z datami i kolejne kroki. Na każdym slajdzie dodaj link do źródła. |
+
+Po otwarciu pliku należy sprawdzić odnośniki i usunąć dane, do których odbiorca nie powinien mieć dostępu. Udostępnienie pliku wymaga osobnego działania.
 
 ## Rozłączanie
 

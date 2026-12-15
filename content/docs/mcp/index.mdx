@@ -75,32 +75,38 @@ The steps follow the English interface of each app. These menus change from time
 
 ### ChatGPT
 
-Create the connection in ChatGPT on the web. OpenAI decides which plans and workspaces can add a custom MCP server; if the **Add** menu has no **Add custom MCP server** option, the plan or the ChatGPT workspace administrator does not offer it.
+If the workspace already provides Persate, connect that plugin. To add the server directly, the plan and the workspace administrator must allow custom MCP servers.
 
-1. Open the **Plugins** page (the @ icon in the left sidebar, or `chatgpt.com/plugins`) and select **Add → Add custom MCP server**.
-2. Enter a name, for example *Persate*. Under **Connection**, keep **Server URL** selected and enter `https://api.persate.com/mcp`. Keep **OAuth** as the authentication method. The icon, the description and **Advanced OAuth settings** can stay empty.
-3. At the bottom of the dialog, check **I understand and want to continue**, then select **Create as a plugin**.
-4. Complete the Persate sign-in and consent.
-5. In a new conversation, type `@Persate` and choose the plugin from the suggestions.
+1. Open [Plugins](https://chatgpt.com/plugins) in ChatGPT on the web. Select **+ → Add custom MCP server**.
+2. Enter *Persate* as the name and `https://api.persate.com/mcp` as the **Server URL**. Choose **OAuth**. Leave the advanced OAuth fields empty.
+3. Review the warning. To continue, select **I understand and want to continue**, then **Create as a plugin**.
+4. Sign in to Persate and review the organization, data areas and requested access before approving.
+5. In a new conversation, type `@Persate` and select the plugin.
+
+[OpenAI's setup guide](https://developers.openai.com/plugins/build/plugins) describes the current plugin controls.
 
 ### Claude
 
-The steps apply to Claude on the web, Claude Desktop, and the Claude mobile apps.
+If Persate already appears under **Connectors**, select **Connect** and sign in. On Team and Enterprise plans, an owner or authorized administrator first adds the connector under **Organization settings → Connectors**. Each member connects a separate Persate account.
 
-On Free, Pro, and Max plans:
+1. Open **Connectors**. Select **+ Add → Add custom connector**. If the interface asks for the connection type, choose **Web**.
+2. Enter `https://api.persate.com/mcp`. Check the name *Persate*, select **OAuth** and choose **Automatic registration (DCR)**. Leave client credentials and extra headers empty.
+3. Select **Add**, then **Connect** if needed. Sign in to Persate and review the requested access.
+4. In the conversation, open **+ → Connectors** and enable Persate.
 
-1. Open **Customize → Connectors** and select **Add custom connector**.
-2. Enter a name, for example *Persate*, and `https://api.persate.com/mcp` as the remote MCP server URL. Leave the OAuth client ID and secret empty. If the dialog shows authentication choices, choose **Sign in now** and **Register automatically**.
-3. Select **Add**. If the sign-in does not start, select **Connect** next to the new connector. Complete the Persate sign-in and consent.
-4. In a chat, select **+ → Connectors** and turn Persate on.
-
-On the Free plan, Claude allows one custom connector.
-
-On Team and Enterprise plans, an Owner adds the connector once in **Organization settings → Connectors** by selecting **Add → Custom → Web**, entering the server URL, and selecting **Add**. Each member then opens **Customize → Connectors**, finds Persate with the **Custom** label, selects **Connect**, and signs in with their own Persate account.
+See [Claude's connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) for plan and administrator controls.
 
 ### Claude Code
 
-Add the server:
+Choose one way to connect. The [Persate plugin](https://github.com/Persate/persate-claude) includes the server and 22 skills. To install it, run this command inside Claude Code.
+
+```text
+/plugin install persate --marketplace Persate/persate-claude
+```
+
+Open `/mcp`, select Persate and sign in. Review the organization and permissions before approving access. The plugin already includes the connection, so skip the server commands below.
+
+To connect only the server, run this command in a terminal.
 
 ```bash
 claude mcp add --transport http persate https://api.persate.com/mcp
@@ -108,7 +114,7 @@ claude mcp add --transport http persate https://api.persate.com/mcp
 
 Then run `/mcp` in Claude Code, select **persate**, choose **Authenticate**, and complete the sign-in and consent in the browser. The `claude mcp login persate` command starts the same sign-in from the shell.
 
-The server is added for the current project by default. To make it available in all projects, add it with `--scope user`:
+This command adds the server to the current project. To make it available in all projects, use `--scope user` when adding it.
 
 ```bash
 claude mcp add --transport http --scope user persate https://api.persate.com/mcp
@@ -161,6 +167,28 @@ Accounts without two-step verification approve without a code. Such a connection
 ChatGPT and Claude are verified automatically. Other apps added as custom connectors usually register themselves, so the warning can appear for them. Allow access only when the name matches the app being connected. Do not allow a request that was not started intentionally, for example one opened from a link sent by someone else.
 
 Select **Deny** to refuse access; the browser returns to the app without granting it. If the account is not eligible to connect, the page shows **Connection not available** with the reason, and **Return to app** returns to the displayed host without granting access. An invalid or expired request must be started again from the AI app.
+
+## First request and optional skills
+
+After approving the connection, try a read-only request.
+
+> Find a recent Polish Sejm print about energy. Give its term, number, title, latest documented stage, date and source link. Do not change any account data.
+
+Open the link to check that the title and number match. If nothing matches, narrow the topic or change the date range. An empty result covers only the queried sources and period.
+
+The server URL connects the tools. A **skill** is a separate set of instructions for the AI app. A plugin can include both. If the organization supplies a separate Persate skill package, install it once in the app that will use it. Claude supports [uploading a skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude) where enabled. A skill cannot grant access to data or change the scope of consent.
+
+## Preparing files from sources
+
+Read access is sufficient to collect evidence. The AI app creates the file if its plan and settings support the requested format. Otherwise, ask for editable text or a table.
+
+| Output | Example follow-up request |
+|---|---|
+| DOCX or PDF | Prepare a two-page brief on the selected bill. Separate current law from proposed changes. Cite each provision and identify unresolved questions. |
+| XLSX | Compare the two specified versions. Give both dates and links, the previous and proposed wording, and the practical effect. Put consultation comments on a separate sheet. |
+| PPTX | Prepare five slides for a team meeting. Show the timeline, dated decisions and upcoming steps. Include a source link on each slide. |
+
+Open the finished file, check its references and remove any data the intended audience should not see. Sharing a file requires a separate action.
 
 ## Disconnecting
 
