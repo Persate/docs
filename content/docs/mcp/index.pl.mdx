@@ -75,24 +75,27 @@ Kroki opisują angielską wersję interfejsu każdej aplikacji. Nazwy menu co pe
 
 ### ChatGPT
 
-Jeśli obszar roboczy udostępnia już wtyczkę Persate, wystarczy ją połączyć. Dodawanie własnego serwera MCP zależy od planu i ustawień administratora obszaru roboczego.
+Otworzyć [Plugins](https://chatgpt.com/plugins) w przeglądarce. Jeżeli obszar roboczy ChatGPT udostępnia już wtyczkę Persate, skorzystać z niej i przejść do kroku 4.
 
-1. W przeglądarce otworzyć [Plugins](https://chatgpt.com/plugins) i wybrać **+ → Add custom MCP server**.
+Dodanie własnego serwera musi być dostępne w planie i ustawieniach obszaru roboczego ChatGPT. Persate sprawdza też, jakich klientów dopuszcza organizacja. Własna wtyczka może mieć inny adres powrotny niż oficjalna wtyczka Persate. Jeśli organizacja dopuszcza tylko zweryfikowanych klientów, przed konfiguracją warto skontaktować się z administratorem Persate.
+
+1. W sekcji **Plugins** wybrać **+ → Add custom MCP server**.
 2. Wpisać nazwę *Persate* i podać `https://api.persate.com/mcp` jako **Server URL**. Wybrać **OAuth**. Pola zaawansowane pozostawić puste.
 3. Przeczytać ostrzeżenie. Aby kontynuować, zaznaczyć **I understand and want to continue** i wybrać **Create as a plugin**.
-4. Zalogować się do Persate. Przed wyrażeniem zgody sprawdzić organizację, obszary danych i zakres dostępu.
-5. W nowej rozmowie wpisać `@Persate` i wybrać wtyczkę z podpowiedzi.
+4. W osobistym lub firmowym katalogu **Plugins** otworzyć Persate. Jeśli wtyczka nie jest jeszcze zainstalowana, zainstalować ją przyciskiem **+**. Gdy pojawi się prośba o logowanie, zalogować się do Persate, sprawdzić organizację, obszary danych i uprawnienia, a następnie zatwierdzić dostęp.
+5. Rozpocząć nową rozmowę z obsługą wtyczek. Jeśli ChatGPT wyświetla opcje **Chat** i **Work**, wybrać **Work**. Wpisać `@Persate` i wybrać wtyczkę z podpowiedzi.
 
-[Instrukcja OpenAI](https://developers.openai.com/plugins/build/plugins) opisuje aktualne opcje konfiguracji wtyczek.
+[Instrukcja OpenAI](https://developers.openai.com/plugins/deploy/connect-chatgpt) opisuje dodawanie i testowanie serwera.
 
 ### Claude
 
-Jeśli Persate znajduje się już na liście **Connectors**, wystarczy wybrać **Connect** i się zalogować. W planach Team i Enterprise łącznik dodaje najpierw właściciel lub uprawniony administrator w **Organization settings → Connectors**. Każdy członek łączy własne konto Persate.
+Jeśli Persate jest już na liście **Connectors**, przejść do kroku 4. W przeciwnym razie dodać łącznik zgodnie z planem konta.
 
-1. Otworzyć **Connectors** i wybrać **+ Add → Add custom connector**. Jeżeli aplikacja pyta o rodzaj połączenia, wybrać **Web**.
-2. Podać adres `https://api.persate.com/mcp`. Sprawdzić nazwę *Persate*, wybrać **OAuth** oraz **Automatic registration (DCR)**. Pola danych klienta i dodatkowych nagłówków pozostawić puste.
-3. Wybrać **Add**, a w razie potrzeby **Connect**. Zalogować się do Persate i sprawdzić zakres zgody.
-4. W rozmowie otworzyć **+ → Connectors** i włączyć Persate.
+1. Na koncie indywidualnym wybrać **Connectors → + Add → Add custom connector**. W planach Team i Enterprise właściciel otwiera **Organization settings → Connectors → Add → Custom → Web**.
+2. Wkleić adres `https://api.persate.com/mcp` i wybrać **Continue**.
+3. Sprawdzić nazwę *Persate*. Wybrać **OAuth** i **Automatic registration (DCR)**. Pola danych klienta i dodatkowych nagłówków pozostawić puste. Wybrać **Add**.
+4. Na liście **Connectors** wybrać **Connect** przy Persate. Każdy użytkownik loguje się na własne konto Persate, sprawdza uprawnienia i zatwierdza dostęp.
+5. W rozmowie otworzyć **+ → Connectors** i włączyć Persate.
 
 [Instrukcja Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) opisuje dostępność opcji w poszczególnych planach i uprawnienia administratorów.
 
@@ -164,7 +167,7 @@ Konta z weryfikacją dwuetapową potwierdzają każde nowe połączenie świeży
 
 Konta bez weryfikacji dwuetapowej zatwierdzają połączenie bez kodu. Takie połączenie nie ma dostępu do plików firmowych: narzędzia, które je wyszukują lub odczytują, są odrzucane, a pozostałe zestawy narzędzi działają zgodnie ze zgodą. Aby połączenie obejmowało pliki firmowe, należy skonfigurować weryfikację dwuetapową w **Ustawienia → Bezpieczeństwo i prywatność**, a następnie ponownie połączyć aplikację AI. Skonfigurowanie weryfikacji dwuetapowej kończy dotychczasowe połączenia aplikacji AI z tym kontem.
 
-ChatGPT i Claude są weryfikowane automatycznie. Inne aplikacje dodane jako własne łączniki zwykle rejestrują się samodzielnie, dlatego ostrzeżenie może się przy nich pojawić. Na dostęp należy zezwolić tylko wtedy, gdy nazwa odpowiada łączonej aplikacji. Nie należy zezwalać na żądanie, które nie zostało rozpoczęte celowo, np. otwarte z odnośnika przesłanego przez inną osobę.
+Persate rozpoznaje oficjalną wtyczkę Persate do ChatGPT oraz internetowy łącznik Claude po zarejestrowanych adresach powrotnych. Własne połączenie może mieć oznaczenie **Niezweryfikowane**, nawet gdy ma tę samą nazwę. Zatwierdzać tylko samodzielnie rozpoczęte połączenia. Jeśli aplikacja lub zakres dostępu budzą wątpliwości, odmówić.
 
 Wybranie **Odmów** odrzuca żądanie; przeglądarka wraca do aplikacji bez udzielenia dostępu. Gdy konto nie może się połączyć, strona wyświetla komunikat **Połączenie jest niedostępne** z przyczyną, a **Wróć do aplikacji** prowadzi z powrotem do wyświetlonego hosta bez udzielenia dostępu. Nieprawidłowe lub wygasłe żądanie trzeba rozpocząć ponownie z poziomu aplikacji AI.
 
@@ -196,7 +199,12 @@ Tokeny dostępu odnawiają się automatycznie, dlatego połączona aplikacja nie
 
 Aby cofnąć dostęp, należy otworzyć w Persate **Ustawienia → MCP i aplikacje AI**. Sekcja **Połączone aplikacje AI** zawiera aplikacje AI, którym pozwolono korzystać z Persate w imieniu użytkownika, wraz z datą połączenia, ostatniego użycia i wygaśnięcia połączenia; aplikacje zarejestrowane samodzielnie, których Persate nie zweryfikowało, mają oznaczenie **Niezweryfikowane**. Należy wybrać **Odłącz** przy aplikacji albo — gdy połączonych jest kilka — **Odłącz wszystkie**, a następnie potwierdzić. Aplikacja traci dostęp do Persate w ciągu 30 sekund. Do tej samej strony prowadzi odnośnik **Zarządzaj połączeniami AI** w **Ustawienia → Bezpieczeństwo i prywatność**.
 
-Usunięcie łącznika w aplikacji AI (w Claude Code: `claude mcp remove persate`) kończy korzystanie z niego w tej aplikacji, ale nie musi cofać udzielonego już dostępu; aplikację należy też odłączyć w sekcji **Połączone aplikacje AI**. Administratorzy organizacji mogą również odłączać aplikacje AI członków w sekcji **Połączenia AI organizacji** na stronie **Dostęp MCP**.
+Usunąć połączenie również w aplikacji AI. W Claude Code polecenie zależy od sposobu instalacji.
+
+* Wtyczkę można wyłączyć poleceniem `claude plugin disable persate` albo usunąć poleceniem `claude plugin uninstall persate`.
+* Serwer dodany poleceniem `claude mcp add` usunąć w tym samym projekcie poleceniem `claude mcp remove persate`.
+
+Żadna z tych czynności nie gwarantuje cofnięcia udzielonej zgody. Odłączyć aplikację w Persate w sekcji **Połączone aplikacje AI**. Administratorzy organizacji mogą też cofnąć dostęp na stronie **Dostęp MCP → Połączenia AI organizacji**.
 
 Połączenia kończą się także po wygaśnięciu; gdy organizacja wyłączy zewnętrzny dostęp MCP albo jej ustawienia przestaną dopuszczać użytkownika, aplikację lub zatwierdzony zakres dostępu; gdy konto Persate utraci dostęp do organizacji; a także po zmianie hasła, weryfikacji dwuetapowej lub roli konta.
 
@@ -212,7 +220,7 @@ Aby połączyć się ponownie, należy powtórzyć kroki właściwe dla danej ap
 
 ## Rozwiązywanie problemów
 
-* **Połączenie jest niedostępne** — strona podaje przyczynę: dostęp zewnętrznych aplikacji AI nie jest włączony w organizacji, organizacja nie udostępniła zewnętrznym aplikacjom AI żadnych danych z Persate, organizacja nie pozwala temu kontu łączyć aplikacji AI albo nie dopuszcza danej aplikacji. Należy zwrócić się do administratora organizacji. ChatGPT i Claude są weryfikowane automatycznie. Inne aplikacje rejestrujące się samodzielnie, np. Codex lub Claude Code, mogą się połączyć dopiero wtedy, gdy administrator włączy opcję **Zezwalaj na niezweryfikowanych klientów**.
+* **Połączenie jest niedostępne**. Sprawdzić wyświetloną przyczynę. Poprosić administratora Persate o sprawdzenie, czy MCP jest włączone, czy organizacja udostępnia co najmniej jeden obszar danych oraz czy dopuszcza dane konto i aplikację. Własna wtyczka ChatGPT, Codex lub Claude Code mogą nie mieć weryfikacji. Jeśli organizacja akceptuje tylko zweryfikowanych klientów, skorzystać z zatwierdzonego połączenia lub zapytać administratora o dostępne aplikacje.
 * **Żądanie połączenia jest niedostępne** — żądanie wygasło lub jest nieprawidłowe. Żądanie połączenia jest ważne przez ograniczony czas. Należy zamknąć stronę i rozpocząć połączenie ponownie z poziomu aplikacji AI, bez ponownego używania starej strony logowania ani zakładki.
 * Strona informuje, że adres powrotny aplikacji jest niedozwolony — Persate odmówiło przekierowania przeglądarki pod adres, którego nie mogło zweryfikować. Należy rozpocząć połączenie ponownie z poziomu aplikacji AI; jeśli komunikat się powtarza, tej aplikacji nie można połączyć.
 * Strona logowania wyświetla się ponownie — należy dokończyć logowanie na persate.com, w przypadku kont z weryfikacją dwuetapową łącznie z kodem z aplikacji uwierzytelniającej; połączenie jest kontynuowane dopiero po nim. Jeżeli pętla się powtarza, należy najpierw zalogować się do persate.com w tej samej przeglądarce, a następnie ponownie rozpocząć połączenie z poziomu aplikacji AI.

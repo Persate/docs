@@ -75,24 +75,27 @@ The steps follow the English interface of each app. These menus change from time
 
 ### ChatGPT
 
-If the workspace already provides Persate, connect that plugin. To add the server directly, the plan and the workspace administrator must allow custom MCP servers.
+Open [Plugins](https://chatgpt.com/plugins) in ChatGPT on the web. If your workspace already offers the Persate plugin, use it and go to step 4.
 
-1. Open [Plugins](https://chatgpt.com/plugins) in ChatGPT on the web. Select **+ → Add custom MCP server**.
+To add a custom server, your ChatGPT plan and workspace must allow it. Persate also checks which clients your organization accepts. A new custom plugin may have a different return address from the official Persate plugin. If your organization allows only verified clients, check with your Persate administrator before continuing.
+
+1. In **Plugins**, select **+ → Add custom MCP server**.
 2. Enter *Persate* as the name and `https://api.persate.com/mcp` as the **Server URL**. Choose **OAuth**. Leave the advanced OAuth fields empty.
 3. Review the warning. To continue, select **I understand and want to continue**, then **Create as a plugin**.
-4. Sign in to Persate and review the organization, data areas and requested access before approving.
-5. In a new conversation, type `@Persate` and select the plugin.
+4. Open Persate in your personal or workspace **Plugins**. If it is not installed yet, select **+** to install it. When prompted, sign in to Persate, check your organization, the data areas and the permissions, then approve access.
+5. Start a new conversation with plugin access. If ChatGPT offers **Chat** and **Work**, choose **Work**. Type `@Persate` and select the plugin.
 
-[OpenAI's setup guide](https://developers.openai.com/plugins/build/plugins) describes the current plugin controls.
+[OpenAI's setup guide](https://developers.openai.com/plugins/deploy/connect-chatgpt) explains how to add and test a server.
 
 ### Claude
 
-If Persate already appears under **Connectors**, select **Connect** and sign in. On Team and Enterprise plans, an owner or authorized administrator first adds the connector under **Organization settings → Connectors**. Each member connects a separate Persate account.
+If Persate is already in **Connectors**, go to step 4. Otherwise, add it using the path for your plan.
 
-1. Open **Connectors**. Select **+ Add → Add custom connector**. If the interface asks for the connection type, choose **Web**.
-2. Enter `https://api.persate.com/mcp`. Check the name *Persate*, select **OAuth** and choose **Automatic registration (DCR)**. Leave client credentials and extra headers empty.
-3. Select **Add**, then **Connect** if needed. Sign in to Persate and review the requested access.
-4. In the conversation, open **+ → Connectors** and enable Persate.
+1. For an individual account, open **Connectors → + Add → Add custom connector**. On Team or Enterprise, an owner opens **Organization settings → Connectors → Add → Custom → Web**.
+2. Paste `https://api.persate.com/mcp` and select **Continue**.
+3. Check that the name is *Persate*. Select **OAuth** and **Automatic registration (DCR)**. Leave client credentials and extra headers empty. Select **Add**.
+4. Each member selects **Connect** next to Persate in **Connectors**, signs in to their own Persate account and reviews the permissions before approving access.
+5. In a conversation, open **+ → Connectors** and enable Persate.
 
 See [Claude's connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) for plan and administrator controls.
 
@@ -164,7 +167,7 @@ Accounts with two-step verification confirm every new connection with a fresh au
 
 Accounts without two-step verification approve without a code. Such a connection cannot reach company files: tools that search or read them are refused, while the other toolsets work as approved. To include company files, set up two-factor authentication under **Settings → Security & Privacy**, then connect the AI app again. Setting up two-factor authentication ends the account's existing AI app connections.
 
-ChatGPT and Claude are verified automatically. Other apps added as custom connectors usually register themselves, so the warning can appear for them. Allow access only when the name matches the app being connected. Do not allow a request that was not started intentionally, for example one opened from a link sent by someone else.
+Persate recognizes the official Persate plugin for ChatGPT and the hosted Claude connector by their registered return addresses. A custom connection can appear as **Unverified**, even if you gave it the same name. Only approve a connection you started yourself. If the app or the requested access is unexpected, deny the request.
 
 Select **Deny** to refuse access; the browser returns to the app without granting it. If the account is not eligible to connect, the page shows **Connection not available** with the reason, and **Return to app** returns to the displayed host without granting access. An invalid or expired request must be started again from the AI app.
 
@@ -196,7 +199,12 @@ Access tokens refresh automatically, so a connected AI app does not ask for sign
 
 To revoke access, open **Settings → MCP & AI apps** in Persate. **Connected AI apps** lists the AI apps allowed to use Persate on the user's behalf, with the dates they were connected, last used, and when the connection expires; self-registered apps that Persate has not verified carry an **Unverified** label. Select **Disconnect** next to an app, or **Disconnect all** when more than one is connected, and confirm. The app loses access to Persate within 30 seconds. **Manage AI connections** under **Settings → Security & Privacy** opens the same page.
 
-Removing the connector in the AI app (in Claude Code: `claude mcp remove persate`) stops using it there, but does not necessarily revoke the access already granted; disconnect it in **Connected AI apps** as well. Organization administrators can also disconnect members' AI apps under **Organization AI connections** on the **MCP access** page.
+Remove the connection in the AI app as well. In Claude Code, use the command that matches the installation method.
+
+* For the plugin, run `claude plugin disable persate` to turn it off or `claude plugin uninstall persate` to remove it.
+* For a server added with `claude mcp add`, run `claude mcp remove persate` in the same project.
+
+Neither action guarantees that an existing grant has been revoked. Disconnect the app in **Connected AI apps** in Persate. Administrators can also revoke access in **MCP access → Organization AI connections**.
 
 Connections also end when they expire; when the organization turns external MCP off or its settings no longer allow the user, the app, or the approved access; when the Persate account loses access to the organization; and when the account's password, two-step verification, or role changes.
 
@@ -212,7 +220,7 @@ To connect again, repeat the steps for the app.
 
 ## Troubleshooting
 
-* **Connection not available** — the page states the reason: external AI access is not enabled for the organization, the organization has not made any Persate data available to external AI apps, the organization does not allow this account to connect, or it does not allow this AI app. Ask the organization's administrator. ChatGPT and Claude are verified automatically. Other apps that register themselves, such as Codex or Claude Code, can connect only when the administrator turns on **Allow unverified clients**.
+* **Connection not available**. Check the reason shown. Ask your Persate administrator to check that MCP is enabled, at least one data area is available, and both your account and the client are allowed. A custom ChatGPT plugin, Codex or Claude Code may be unverified. If your organization accepts only verified clients, use an approved connection or ask your administrator which clients are permitted.
 * **Connection request unavailable** — the request has expired or is invalid. A connection request is valid for a limited time. Close the page and start the connection again from the AI app. Do not reuse an old sign-in page or bookmark.
 * The page says the app's return address is not allowed — Persate refused to send the browser back to an address it could not verify. Start the connection again from the AI app; if the message repeats, that app cannot be connected.
 * The sign-in page keeps returning — complete the sign-in on persate.com, including the authenticator code for accounts with two-step verification; the connection continues only after it. If the loop continues, sign in to persate.com in the same browser first, then start the connection again from the AI app.
