@@ -2,25 +2,29 @@ name: Deploy
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+# A pending PR check must never replace a pending production deploy.
 concurrency:
-  group: deploy-docs-prod
-  cancel-in-progress: false
+  group: docs-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   ci:
-    name: CI gate (build)
+    name: Scan and check the deploy script
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Semgrep SAST
         run: |
@@ -32,63 +36,56 @@ jobs:
             --severity ERROR \
             --error
 
-      - name: Setup Node 20
-        uses: actions/setup-node@v4
+      - name: Exercise the release and rollback locally
+        run: bash scripts/test-deploy.sh
+
+      # A production deployment builds this SHA once, in an isolated clone on
+      # the host. A pull request builds on the runner without production access.
+      - uses: actions/setup-node@v4
+        if: github.event_name == 'pull_request'
         with:
           node-version: '20'
-          cache: 'npm'
+          cache: npm
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
+      - name: Check the contributor build
+        if: github.event_name == 'pull_request'
+        run: |
+          npm ci --no-fund --no-audit
+          npm run lint -- --max-warnings=0
+          npm run build
 
   deploy:
-    name: Deploy
+    name: Build, switch and verify docs
     needs: ci
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     environment:
       name: production
+      url: https://persate.com/docs/
     steps:
-      - name: Configure SSH
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+
+      - name: Deploy the event SHA on the docs host
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-        run: |
-          mkdir -p ~/.ssh
-          chmod 700 ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
-
-      - name: Run deploy script on remote
-        env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
         run: |
-          ssh -i ~/.ssh/id_ed25519 \
-              -o BatchMode=yes \
-              -o StrictHostKeyChecking=yes \
-              -o ServerAliveInterval=30 \
-              "$DEPLOY_USER@$DEPLOY_HOST" \
-              "set -euo pipefail; cd \"$DEPLOY_PATH\" && ./deploy.sh"
-
-      - name: Smoke test
-        env:
-          HEALTHCHECK_URL: ${{ secrets.DEPLOY_HEALTHCHECK_URL }}
-        run: |
-          for i in $(seq 1 12); do
-            code=$(curl -sI -m 10 -L -o /dev/null -w '%{http_code}' "$HEALTHCHECK_URL") || code=000
-            echo "Attempt $i: HTTP $code"
-            if [ "$code" = "200" ]; then
-              echo "Smoke test passed"
-              exit 0
-            fi
-            sleep 5
-          done
-          echo "::error::Smoke test failed"
-          exit 1
+          set -euo pipefail
+          umask 077
+          key="$RUNNER_TEMP/docs-key"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$SSH_PRIVATE_KEY" >"$key"
+          unset SSH_PRIVATE_KEY
+          # Public key of the verified persate-fe host, which serves both sites.
+          printf '%s %s\n' "$DEPLOY_HOST" 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILTXF1egLxDP5RjbfcZPaZMivMuiRJl9V5NYtYrN4biH' >"$RUNNER_TEMP/docs-host"
+          ssh -i "$key" -o BatchMode=yes -o StrictHostKeyChecking=yes \
+              -o UserKnownHostsFile="$RUNNER_TEMP/docs-host" \
+              -o ConnectTimeout=15 -o ServerAliveInterval=20 "$DEPLOY_USER@$DEPLOY_HOST" \
+              "cd $(printf %q "$DEPLOY_PATH") && bash -s -- $GITHUB_SHA" <scripts/deploy.sh
+          echo "Verified $GITHUB_SHA at https://persate.com/docs/ and https://persate.com/docs/pl" >>"$GITHUB_STEP_SUMMARY"
