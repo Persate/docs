@@ -100,7 +100,7 @@ Apply the same boundary to MDX, screenshots, downloadable assets, scripts that g
 ## 8. Tooling
 
 - Install with `npm ci`, not `npm install`, so `node_modules` matches `package-lock.json`.
-- ESLint stays on 9.x: `eslint-config-next@16.4.1` bundles `eslint-plugin-react` 7.x, which crashes on ESLint 10 (`scopeManager.addGlobals is not a function`, `contextOrFilename.getFilename is not a function`). If `npm run lint` crashes with either error, `node_modules` has drifted from the lockfile — run `npm ci`.
+- Keep ESLint on 9.x. The React plugin in `eslint-config-next@16.4.5` fails on ESLint 10 with `scopeManager.addGlobals is not a function` or `contextOrFilename.getFilename is not a function`. Run `npm ci` to restore the locked versions.
 - `npm run lint` must exit 0 with no warnings and `npm run build` must pass before declaring done.
 
 
@@ -114,3 +114,20 @@ Apply the same boundary to MDX, screenshots, downloadable assets, scripts that g
 ## 10. Bilingual interface controls
 
 The Fumadocs 16.8.5 package includes several hardcoded control labels outside its built-in translation keys. `scripts/patch-fumadocs-i18n.mjs` connects those labels to the existing locale context during `npm ci`; Polish labels live in `src/app/[lang]/layout.tsx`, with the original English fallbacks. The patch is version-checked and idempotent. Review it when upgrading Fumadocs; do not remove a failing patch without replacing its bilingual behavior. Verify sidebar, theme, search, copy and page-opening controls in both languages and at mobile widths. This is a source patch, never a runtime DOM text replacement.
+
+
+## Production deployment
+
+Run `npm ci`, `npm run lint -- --max-warnings=0` and `npm run build` locally.
+For a local production preview use `npm start -- --hostname localhost`. The
+default language uses a rewrite, so also try `/docs/` and `/docs/pl`.
+
+The Deploy workflow scans changes and tests the release script. A PR builds on
+the runner. A push to `main` builds that commit once on the docs host, in a
+separate clone. The script switches the build and dependencies together. A failed
+restart or public check restores the preceding release. A green deploy confirms
+both public languages and their `X-Persate-Docs-Sha` against the merge commit.
+
+Retry Deploy on the current `main`. With operator access, the equivalent is
+`ssh persate-fe 'cd ~/docs && bash scripts/deploy.sh <full-main-sha>'`. An
+old job cannot roll back a newer merge. To undo content, revert it through a PR.

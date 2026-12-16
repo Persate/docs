@@ -5,6 +5,11 @@ const withMDX = createMDX();
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  // The host checks the version served by Next before retiring the old build.
+  async headers() {
+    const sha = process.env.PERSATE_DOCS_SHA;
+    return sha ? [{ source: '/:path*', headers: [{ key: 'X-Persate-Docs-Sha', value: sha }] }] : [];
+  },
   // Mounted as a subdirectory of the main marketing site (persate.com/docs)
   // so search authority consolidates onto a single property and the docs
   // can appear as sitelinks under persate.com.
